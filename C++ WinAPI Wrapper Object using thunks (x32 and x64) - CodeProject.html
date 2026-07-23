@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<!-- saved from url=(0152)https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print -->
+<html lang="en" style="--wm-toolbar-height: 67px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><script src="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/athena.js.download" type="text/javascript"></script>
+<script type="text/javascript">window.addEventListener('DOMContentLoaded',function(){var v=archive_analytics.values;v.service='wb';v.server_name='wwwb-app219.us.archive.org';v.server_ms=617;archive_analytics.send_pageview({});});</script>
+<script type="text/javascript" src="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/bundle-playback.js.download" charset="utf-8"></script>
+<script type="text/javascript" src="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/wombat.js.download" charset="utf-8"></script>
+<script>window.RufflePlayer=window.RufflePlayer||{};window.RufflePlayer.config={"autoplay":"on","unmuteOverlay":"hidden","showSwfDownload":true};</script>
+<script type="text/javascript" src="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/ruffle.js.download"></script>
+<script type="text/javascript">
+    __wm.init("https://web.archive.org/web");
+  __wm.wombat("https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print","20230221111750","https://web.archive.org/","web","https://web-static.archive.org/_static/",
+	      "1676978270");
+</script>
+<link rel="stylesheet" type="text/css" href="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/banner-styles.css">
+<link rel="stylesheet" type="text/css" href="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/iconochive.css">
+<!-- End Wayback Rewrite JS Include -->
+
+
+	
+
+	
+	<link rel="preconnect" href="https://web.archive.org/web/20230221111750/https://apps.developermedia.com/">
+	<link rel="preconnect" href="https://web.archive.org/web/20230221111750/https://cdn1.developermedia.com/">
+	<link rel="preconnect" href="https://web.archive.org/web/20230221111750/https://cdn.ampproject.org/">
+	<link rel="preconnect" href="https://web.archive.org/web/20230221111750/https://fonts.googleapis.com/">
+	<link rel="preconnect" href="https://web.archive.org/web/20230221111750/https://ajax.googleapis.com/">
+	<link rel="preconnect" href="https://web.archive.org/web/20230221111750/https://adservice.google.com/">
+	<link rel="preconnect" href="https://web.archive.org/web/20230221111750/https://www.googletagservices.com/">
+	<link rel="preconnect" href="https://web.archive.org/web/20230221111750/https://www.googletagmanager.com/">
+	<link rel="preconnect" href="https://web.archive.org/web/20230221111750/https://www.google.com/">
+	<link rel="preconnect" href="https://web.archive.org/web/20230221111750/https://www.google-analytics.com/">
+	<link rel="preconnect" href="https://web.archive.org/web/20230221111750/https://pagead2.googlesyndication.com/">
+
+	<link rel="preconnect" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/">
+
+
+	<link rel="preload" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/App_Themes/CodeProject/Img/logo250x135.gif" as="image">
+
+
+	<link rel="preload" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/App_Themes/CodeProject/Img/logo135-bg.gif" as="image">
+	<link rel="preload" href="https://web.archive.org/web/20230221111750/https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.4.1.min.js" as="script" type="text/javascript">
+
+
+	<title>C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject</title> 
+    
+	<!-- inlined file /App_Themes/CodeProject/Css/article.critical.min.css. Minimized in Release. -->
+<style type="text/css">
+.blank-background{background-color:#fff}html,div,span,applet,object,iframe,a,abbr,acronym,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,fieldset,form,label,table,tbody,tfoot,thead,tr,th,td,li,ol,ul{margin:0;padding:0;border:0}html{font-size:16px;-webkit-font-smoothing:antialiased;font-smooth:always}body,p,h1,h2,h3,h4,h5,h6,li,tr,td,th,dd,dt{font-family:"Segoe UI",Arial,Sans-Serif;font-size:16px;line-height:1.4;color:#111}body{margin:0}h1,h3,h4,h5,th{font-weight:bold}h1{color:#333;padding:0;margin:0 0 7px;text-align:left}h2{margin:20px 0 11px;padding:0;padding-bottom:10px;color:#333}h3{color:#f90}h1{font-size:38px;font-weight:400}h2{font-size:29px;font-weight:400}h3{font-size:19px;font-weight:normal}h4{font-size:17px}pre{color:#000;background-color:#fbedbb;padding:6px;font:14px Consolas,monospace,mono;white-space:pre;overflow:auto;border:solid 1px #fbedbb;-moz-tab-size:4;-o-tab-size:4;-webkit-tab-size:4;tab-size:4}code{color:#900;font:15px Consolas,monospace,mono}table{background-color:Transparent}img{-ms-interpolation-mode:bicubic}a{text-decoration:none;color:#005782}a:visited{color:#800080}a:hover{text-decoration:underline}a:not([href]){color:inherit;text-decoration:none}input[type="text"],input[type="url"],input[type="search"],input[type="email"],select,textarea{border:1px solid #d7d7d7;font-size:16px;padding:5px}a.button,a.button-large,.button,.button-large{color:#fff;background-color:#e08900;border:1px solid #ccc;text-decoration:none;white-space:nowrap;font-size:100%;padding:4px;cursor:pointer;border-radius:3px;-webkit-border-radius:3px;-moz-border-radius:3px}table.small-text td,ul.small-text li,ol.small-text li,.small-text{font-size:14px}.invisible{display:none}.subdue,.subdue li,tr.subdue td{color:#808080}.bold{font-weight:bold}.align-left{text-align:left}.align-right{text-align:right}.align-center{text-align:center}.float-right{float:right}.float-left{float:left}.sticky{position:sticky;top:0}.extended{width:100%;box-sizing:border-box}.padded-top{padding-top:20px}.tight{margin:0;padding:0}.nowrap{white-space:nowrap}.fixed-layout{table-layout:fixed}.clip-text{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.raised{background-color:#fff8df;border:1px solid #ccc;-moz-box-shadow:4px 4px 16px 1px rgba(0,0,0,.25);-webkit-box-shadow:4px 4px 16px 1px rgba(0,0,0,.25);box-shadow:4px 4px 16px 1px rgba(0,0,0,.25)}ol,ul{padding-left:40px;margin:10px 0}ol.compact li,ul.compact li,ol li.compact,ul li.compact{font-size:14px}ul.download{margin-top:25px}ul.download li,ul li.download,ul.Download li,ul li.Download{background:url("/web/20230221111750im_/https://www.codeproject.com/images/download24.png") no-repeat scroll left center transparent;font-weight:bold;list-style-type:none;margin:0 0 6px -40px;padding:0 0 1px 30px;vertical-align:middle}.callout{margin:20px 0;background-color:#ffffe1;color:#333;border:1px solid #ccc;padding:15px;border-radius:3px;-webkit-border-radius:3px;-moz-border-radius:3px}.trace{padding:20px;background-color:#eee;color:#333;border:1px solid #f00;font-size:13px}textarea,input[type="text"],input[type="button"],input[type="submit"]{-webkit-appearance:none;border-radius:0}.container-content{background-color:#fff;position:relative;zoom:1;padding:0 9px;cursor:default}.container-content-wrap{margin:auto;max-width:1270px}.container-content pre,.container-code pre,.answer pre{white-space:pre-wrap;white-space:-moz-pre-wrap;white-space:-pre-wrap;white-space:-o-pre-wrap;word-wrap:break-word;_white-space:pre;word-break:break-word;-ms-word-break:break-word}.flex-container{display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex}.flex-extend{justify-content:space-between}.flex-wrap{flex-wrap:wrap}.flex-item{-webkit-box-flex:1;-moz-box-flex:1;-webkit-flex:1;-ms-flex:1;flex:1}.flex-item-tight{flex:0 1 auto}.hover-container{display:block;position:relative}.clearfix:after,.container:after{display:block;content:'.';visibility:hidden;height:0;clear:both}.clearfix,.container{display:inline-block;display:block}.access-link,.access-link img{position:absolute;top:0;left:0;width:1px;height:1px;z-index:101;border-style:none;margin-top:-1px;overflow:hidden}.site-top-menu{white-space:nowrap;position:absolute;z-index:101;width:100%}.site-top-menu .main-content{width:100%}.site-top-menu .main-content .memberbar{margin-left:90px;margin-right:10px}.site-top-menu.fixed .main-content{margin:auto;max-width:1270px}.site-header{background-image:url('/web/20230221111750im_/https://www.codeproject.com/App_Themes/CodeProject/Img/logo135-bg.gif');white-space:nowrap;overflow:hidden}.site-header .main-content{position:relative;overflow:hidden;white-space:nowrap}.site-header .logo{display:inline-block}.site-header .promo{display:inline-block;position:absolute;top:33px;right:0}.site-header.fixed .main-content{margin:auto;max-width:1270px}.sub-headerbar{padding-right:9px;position:relative;margin:auto;max-width:1270px}.sub-headerbar-divider{margin-left:10px;height:1px;border-bottom:1px solid #ccc;position:absolute;bottom:2px;left:0;right:9px}.memberbar{height:25px;padding-top:10px;color:#999;font-size:14px}.memberbar a{color:#808080;font-size:14px}div.navbar{white-space:nowrap}.navmenu{background:#fff;color:#4d4d4d;padding:0;margin:0;list-style:none;height:25px}.navmenu ul,.navmenu li{margin:0;padding:0}.navmenu .has-submenu{position:absolute;right:5px;padding-left:10px}.navmenu ul,.navmenu>li.open:hover>a,.navmenu>li.open>a:active{border:1px solid #ccc;border-bottom-color:#fff}.navmenu>li{margin:0 11px 2px 2px}.navmenu>li>a{padding:2px 7px 6px 7px;border:1px solid transparent;font-weight:bold}.navmenu a{display:block;float:left;color:#666;background:#fff;font-size:17px;padding:0 9px;text-decoration:none;white-space:nowrap}.navmenu a.fly{white-space:nowrap}.navmenu ul{background:#fff;position:absolute;left:-9999px;top:-9999px;list-style:none}.navmenu li{float:left;color:#4d4d4d}.navmenu li.last{height:9px}.navmenu li>a:active,.navmenu li:hover,.navmenu li:hover>a,.navmenu li:hover.heading,.navmenu li a.selected{position:relative;color:#fff;background-color:#f90}.navmenu li ul{border-bottom:5px solid #f90}.navmenu li li{float:none}.navmenu li li a{float:none;font-size:16px;font-weight:normal}.navmenu li li a.fly{color:#4d4d4d;background-color:#fff;padding:2px 20px}.navmenu li li a.break{margin-bottom:15px}.navmenu li li a.highlight1,.navmenu li li a.highlight1:active,.navmenu li li a.highlight1:hover{background-color:#090}.navmenu li li a.highlight2,.navmenu li li a.highlight2:active,.navmenu li li a.highlight2:hover{background-color:#f90}.navmenu li li a.highlight3,.navmenu li li a.highlight3:active,.navmenu li li a.highlight3:hover{background-color:#000}.navmenu li li a.highlight1,.navmenu li li a.highlight2,.navmenu li li a.highlight3{color:#fff;font-size:16px;margin:5px 0;padding:9px 20px}.site-footer{display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex;padding-top:5px;width:100%;font-size:13px;color:#999}.site-footer .align-left,.site-footer .align-center,.site-footer .align-right{-webkit-box-flex:1;-moz-box-flex:1;-webkit-flex:1;-ms-flex:1;flex:1}.site-footer .align-left{flex:1 0 100px}.site-footer .align-center{flex:0 1 0%;white-space:nowrap}.site-footer .align-right{flex:1 0 100px}.site-footer .page-width .active{border-bottom:2px solid #f90}.searchbar{padding:0}.searchbar .search{margin-bottom:4px;padding:2px 5px 0;border:1px solid #ccc}.searchbar .search.subdue{color:#ccc}.searchbar input.search{width:190px;border:none;font-size:13px;padding:4px 2px}.searchbar .search-advanced{padding:8px;width:203px;z-index:1000;background-color:#fff;border:solid 1px #ccc;position:absolute;top:-4px;right:0}.searchbar .popup{display:none}.search td{background-color:#fff}.article-container-parts{display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex}.article-container{-webkit-box-flex:1;-moz-box-flex:1;-webkit-flex:1;-ms-flex:1;flex:1;background-color:#fff;color:#111;zoom:1;position:relative;max-width:100%;min-height:675px}.article-container .article{margin:0 20px 0 10px;line-height:143%}.article-container span.stats{margin-left:30px}.article-left-sidebar{width:120px;min-width:120px;min-height:400px;font-size:14px;border-right:1px solid #f2f2f2;padding:0}.article-left-sidebar .article-left-sidebar-inner{width:120px;min-width:120px}.article-left-sidebar .tabs>div{padding:5px 0 5px 10px}.article-left-sidebar .selected{font-weight:bold;background:transparent url("/web/20230221111750im_/https://www.codeproject.com/images/right-selected.gif") no-repeat scroll right 9px}.article-left-sidebar h4{color:#f90;font-size:14px;font-weight:bold}.article-left-sidebar .stats div div div{padding:0 0 10px 10px;color:#666}.article-right-sidebar{width:300px;margin-left:10px;font-size:14px}.article-right-sidebar .header{font-size:22px;color:#fff;background-color:#f90;padding:8px;font-weight:400;margin:0}.article-right-sidebar .reading-list-toc{max-height:250px;overflow-y:auto;padding-right:6px;margin-top:5px}.article-right-sidebar .reading-list-toc .count{font-weight:normal;font-size:13px}.article-right-sidebar .reading-list-toc .title{font-size:16px}.article-right-sidebar .content-list-item{display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex;justify-content:space-between;font-size:14px;margin:4px 0}.article-right-sidebar .content-list-item .count{width:15%;padding:0}.article-right-sidebar .content-list-item .title{width:85%;font-weight:normal}.article-right-sidebar .gototop{text-align:center;padding:10px 0;opacity:0;-webkit-transition:opacity .3s linear 0ms;-moz-transition:opacity .3s linear 0ms;-o-transition:opacity .3s linear 0ms;transition:opacity .3s linear 0ms}.container-content .edit-links{margin:21px 0 0 10px}.article-summary{padding:0 10px 0 10px;overflow:hidden}.article h1{margin:0 0 15px 0}.article h2{color:#f90}.article pre{overflow:auto}.article .header .title{color:#808080}.article .header .author{font-weight:bold;min-width:100px}.article .header .author a{color:#808080}.article .header .avatar{max-width:48px;max-height:48px;overflow:unset}.article .header .avatar-wrap{width:48px;height:48px;margin-right:10px;text-align:center}.article .header .date{white-space:nowrap}.article .header .license{margin-left:15px}.article .header .stats{margin-left:30px}.article img.lazyload,.article img.lazyloading{opacity:0}.article img.lazyloaded{opacity:1;transition:opacity 300ms}.article .summary{color:#808080;padding:40px 0 15px 0}.article .text{padding-top:10px}.article .reading-list-nav{border-top:1px #dedede solid;border-bottom:1px #dedede solid;padding:10px 0}.article .reading-list-nav .prev{padding-left:20px}.article .reading-list-nav .next{margin-left:5px;padding-right:20px;text-align:right}.article-nav{text-align:right;margin-top:21px;vertical-align:middle;line-height:15px}.msg-728x90{width:728px;height:90px;overflow:hidden}.msg-300x250{width:300px;height:250px;overflow:hidden}.content-list{margin-bottom:17px}.content-list .count{font-weight:bold;font-size:16px;color:#f90;padding:3px;text-align:center}.content-list-item{margin:10px 0}.content-list-item .title{font-size:14px;font-weight:bold;padding:0 0}.content-list-item .title a{color:#005782}.content-list-item .title a:visited{color:#800080}.tags{line-height:190%}.tags .t{background:none repeat scroll 0 0 transparent;border:1px solid #fbedbb;border-radius:12px 0 0 12px;line-height:1.4;padding:0 2px 2px 3px;position:relative;text-decoration:none;margin:2px 5px 4px 0;white-space:nowrap}.tags .t:hover{background-color:#fff8df;border:1px solid #fbedbb;text-decoration:none}.tags .t a{color:#666;display:inline-block;margin-right:3px;padding-left:5px;text-overflow:ellipsis}.container-breadcrumb{font-size:14px;margin-top:7px;color:#808080;margin:12px 0 35px}.container-breadcrumb a{color:#808080}.pre-lang{display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex;background-color:#fbedbb;justify-content:space-between;padding:4px 8px;margin-top:5px;color:#999;border-bottom:solid 1px #ffd044}.code-comment{color:#008000;font-style:italic}.code-keyword{color:#00f}.code-sdkkeyword{color:#399}.code-string{color:#800080}.code-attribute{color:#f00}.code-leadattribute{color:#800000}.pre-action-link{font-size:13px;color:#999}.pre-action-link span{cursor:pointer;margin:0;-webkit-transition:color .1s linear;-moz-transition:color .1s linear;-o-transition:color .1s linear;transition:color .1s linear}.speech-bubble-container-down,.speech-bubble-container-up,.speech-bubble-container-up-right,.speech-bubble-container-left,.speech-bubble-container-right{position:relative}.speech-bubble-up,.speech-bubble-down,.speech-bubble-left,.speech-bubble-right,.speech-bubble-up-right{padding:.6em;border:1px solid #ccc;background-color:#fff;margin:15px;text-decoration:none;font-weight:normal;text-align:left;white-space:normal;color:#333;font-size:14px;line-height:1.3}.speech-bubble-down{margin-bottom:0}.tooltip .speech-bubble-up,.tooltip .speech-bubble-up-right,.tooltip .speech-bubble-down,.tooltip .speech-bubble-left,.tooltip .speech-bubble-right{-moz-box-shadow:4px 4px 16px 1px rgba(0,0,0,.25);-webkit-box-shadow:4px 4px 16px 1px rgba(0,0,0,.25);box-shadow:4px 4px 16px 1px rgba(0,0,0,.25);border-radius:5px;-webkit-border-radius:5px;-moz-border-radius:5px;min-width:75px}.speech-bubble-pointer-down,.speech-bubble-pointer-down-inner{width:0;height:0;border-bottom-width:0;background:none}.speech-bubble-pointer-down{border-left:7px solid transparent;border-right:7px solid transparent;border-top:1px solid #ccc;border-top-width:14px;margin-left:35px;margin-bottom:15px;_display:none}.speech-bubble-pointer-up,.speech-bubble-pointer-up-right,.speech-bubble-pointer-up-inner,.speech-bubble-pointer-up-right-inner{width:0;height:0;border-top-width:0;background:none}.speech-bubble-pointer-up,.speech-bubble-pointer-up-right{border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:1px solid #ccc;border-bottom-width:14px;margin-left:35px;position:absolute;top:-12px;_display:none}.speech-bubble-container-up-right .speech-bubble-pointer-up-right{margin-left:0;margin-right:0;right:35px}.tooltip{position:relative;text-decoration:none}.tooltip .speech-bubble-container-up,.tooltip .speech-bubble-container-down,.tooltip .speech-bubble-container-left,.tooltip .speech-bubble-container-right,.tooltip .speech-bubble-container-up-right,.tooltip .tooltip-flyout{display:none;opacity:0;-webkit-transition:opacity .5s linear 0ms;-moz-transition:opacity .5s linear 0ms;-o-transition:opacity .5s linear 0ms;transition:opacity .5s linear 0ms}.micromodal{display:none}.micromodal .modal__overlay{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;background:rgba(0,0,0,.65);z-index:1000}.micromodal .modal__container{box-sizing:border-box;overflow-y:auto;max-width:500px;max-height:100vh;padding:30px;background-color:#fff;border-radius:4px}.micromodal .modal__container,.micromodal .modal__overlay{will-change:transform}.micromodal .modal_header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}.micromodal .modal_title{margin-top:0;margin-bottom:0;color:#f90;box-sizing:border-box}.bottom-promo{height:90px;margin-top:10px;overflow:hidden}.bottom-promo .msg-728x90{width:728px;margin:0 auto}.msg-728x90{overflow:hidden;position:relative;height:90px;min-width:728px}body .msg-728x90{*float:right}body .bottom-promo .msg-728x90{*float:none}table.forum{table-layout:fixed;margin:0 0 20px 0;padding:0;width:100%}.forum table{border-collapse:separate}.forum .header1,.forum .header1 TD{color:#333;font-size:14px;vertical-align:middle}.forum .header2,.forum .header2 TD{color:#fff;background-color:#f90;font-size:14px;vertical-align:middle}.forum .header2 input,.forum .header2 TD input,.forum .header2 select,.forum .header2 TD select{padding:2px}.forum .button{border:1px solid #fc6;margin:1px}.forum .searchbar{border:1px solid #ccc;padding:4px 0 0 0;margin:3px 0}.forum .searchbar .search{width:200px}.forum .searchbar input[type=image]{vertical-align:middle}.forum .dropdown{background-color:#fffdfa;font-size:95%;margin-left:5px}.forum .footer,.forum .footer td,.forum .navbar,.forum .navbar td{font-size:14px;padding:8px 0;border:0;border-top:1px solid #808080}.author-wrapper{position:relative}.author-wrapper .profile-pic{border:1px solid #333;margin:0 13px 0 0;padding:10px;-moz-box-shadow:3px 3px 5px 1px rgba(0,0,0,.2);-webkit-box-shadow:3px 3px 5px 1px rgba(0,0,0,.2);box-shadow:3px 3px 5px 1px rgba(0,0,0,.2);max-height:100px}.author-wrapper .container-member .author{font-size:29px;color:#333;font-weight:600}.member-signin{font-size:14px}.member-signin .forgot{padding:0}.member-signin a.forgot{color:#808080}.rating-container .rating-prompt{padding-right:5px;white-space:nowrap;line-height:25px;margin-right:2px;font-weight:bold;color:#808080}.rating-container .rating-votes{margin-left:5px}.rating-container.large-stars,.rating-container.medium-stars,.rating-container.small-stars{margin-left:7px}.rating-container.large-stars .rating-votes,.rating-container.large-stars .rating-prompt,.rating-container.large-stars .rating-poor,.rating-container.large-stars .rating-good{line-height:25px}.desktop-only{display:inherit}.tablet-only,.tablet-block-only{display:none}.mobile-only,.mobile-block-only{display:none}.desktop-only.tablet-only{display:inherit}.tablet-only,.mobile-only{display:none}.tablet-only.desktop-only{display:inherit}.rrssb-buttons,.rrssb-buttons li,.rrssb-buttons li a{-moz-box-sizing:border-box;box-sizing:border-box}.clearfix{*zoom:1}.clearfix:after{clear:both}.clearfix:before,.clearfix:after{content:" ";display:table}.rrssb-buttons{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;height:40px;margin:0;padding:0;width:100%}.rrssb-buttons li{float:left;height:100%;list-style:none;margin:0;padding:0 2.5px;line-height:13px}.rrssb-buttons li.email a{background-color:#0a88ff}.rrssb-buttons li.facebook a{background-color:#306199}.rrssb-buttons li.linkedin a{background-color:#007bb6}.rrssb-buttons li.twitter a{background-color:#26c4f1}.rrssb-buttons li.reddit a{background-color:#8bbbe3}.rrssb-buttons li.pinterest a{background-color:#b81621}.rrssb-buttons li.compact{padding:0 4.5px}.rrssb-buttons li.compact a{border-radius:50%;padding:0 7px 0 32px}.rrssb-buttons li.compact a .icon{left:7px;top:-3px;width:5%;transform:scale(.85)}.rrssb-buttons li.compact a .icon svg{height:auto;width:auto}.rrssb-buttons li a{background-color:#ccc;border-radius:3px;display:block;font-size:11px;font-weight:bold;height:100%;padding:11px 7px 12px 27px;position:relative;text-align:center;text-decoration:none;text-transform:uppercase;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;width:100%;-webkit-transition:background-color .2s ease-in-out;-moz-transition:background-color .2s ease-in-out;-o-transition:background-color .2s ease-in-out;transition:background-color .2s ease-in-out}.rrssb-buttons li a .icon{display:block;height:100%;left:10px;padding-top:9px;position:absolute;top:0;width:10%}.rrssb-buttons li a .icon svg{height:17px;width:17px}.rrssb-buttons li a .icon svg path,.rrssb-buttons li a .icon svg polygon{fill:#fff}.cc-window{opacity:1;background-color:#f90}.cc-window.cc-invisible{opacity:0}.cc-animate.cc-revoke.cc-bottom{transform:translateY(2em)}.cc-animate.cc-revoke.cc-active.cc-bottom{transform:translateY(0)}.cc-window,.cc-revoke{position:fixed;overflow:hidden;box-sizing:border-box;font-family:"Segoe UI",Arial,Sans-Serif;font-size:13px;line-height:1.5em;display:flex;flex-wrap:nowrap;z-index:9999}.cc-window.cc-banner{padding:.7em 1.8em;width:100%;flex-direction:row}.cc-revoke{padding:.5em}.cc-btn,.cc-link,.cc-close,.cc-revoke{cursor:pointer}.cc-link{opacity:.8;display:inline-block;padding:.2em;text-decoration:underline}.cc-link:active,.cc-link:visited{color:initial}.cc-btn{display:block;padding:.4em .8em;font-size:.9em;font-weight:bold;border-width:2px;border-style:solid;text-align:center;white-space:nowrap}.cc-banner .cc-btn:last-child{min-width:110px;margin-left:10px}.cc-highlight .cc-btn:first-child{background-color:transparent;border-color:transparent}.cc-revoke.cc-bottom{bottom:0;left:3em;border-top-left-radius:.5em;border-top-right-radius:.5em}.cc-bottom{bottom:1em}.cc-window.cc-banner{align-items:center}.cc-banner.cc-bottom{left:0;right:0;bottom:0}.cc-banner .cc-message{flex:1}.cc-compliance{display:flex;align-items:center;align-content:space-between}.cc-compliance>.cc-btn{flex:1}.cc-btn+.cc-btn{margin-left:.5em}
+</style>
+<link rel="stylesheet" type="text/css" href="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/Main.min.css" media="all" onload="if(media!=&#39;all&#39;)media=&#39;all&#39;">
+<noscript><link rel="stylesheet" type="text/css" href="https://web.archive.org/web/20230221111750cs_/https://www.codeproject.com/App_Themes/CodeProject/Css/Main.min.css?dt=2.8:2023-01-23:1"></noscript>
+
+
+    <script type="text/javascript" src="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/jquery-2.2.4.min.js.download" defer=""></script>
+<script type="text/javascript" src="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/article.min.js.download" defer=""></script>
+<script type="text/javascript" src="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/client" defer="" async=""></script>
+<script type="text/javascript" src="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/MemberProfilePopup.min.js.download" defer=""></script>
+
+	
+<meta http-equiv="content-language" content="en-US">
+
+<meta name="Description" content="Using &quot;thunk&quot; technique to add this pointer as fifth parameter to WndProc call for x32 and x64">
+<meta name="Keywords" content="C++, Windows, Win32, Win64, Dev, Intermediate, Win7, Win8, Win8-Desktop, WinAPI, Win10">
+<meta name="Author" content="Jon Campbell">
+<meta name="Rating" content="General">
+<meta name="Revisit-After" content="1 days">
+<meta name="application-name" content="CodeProject">
+<meta name="google-translate-customization" content="d908bb7ce7aff658-4c2f3a504525c916-g629383f736781a8a-13">
+
+<link rel="dns-prefetch" href="https://web.archive.org/web/20230221111750/https://ajax.googleapis.com/"> 
+<link rel="canonical" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@CodeProject">
+<meta name="og:site_name" content="CodeProject">
+<meta name="twitter:creator" content="@CodeProject">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="8/31/2016 5:54:00 PM">
+<meta property="article:modified_time" content="12/6/2016 8:54:00 AM">
+<meta name="twitter:label1" content="Written by">
+<meta name="twitter:data1" content="Jon Campbell">
+<meta name="twitter:label2" content="Reading time">
+<meta name="twitter:data2" content="14 min read">
+<meta property="og:url" content="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and">
+<meta property="og:title" content="C++ WinAPI Wrapper Object using thunks (x32 and x64)">
+<meta property="og:description" content="Using &quot;thunk&quot; technique to add this pointer as fifth parameter to WndProc call for x32 and x64">
+
+<link rel="alternate" type="application/rss+xml" title="CodeProject Latest articles - All Topics" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/WebServices/ArticleRSS.aspx?cat=1">
+<link rel="alternate" type="application/rss+xml" title="CodeProject Latest articles - Python" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/WebServices/ArticleRSS.aspx?cat=34">
+<link rel="alternate" type="application/rss+xml" title="CodeProject Lounge Postings" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/webservices/LoungeRSS.aspx">
+<meta name="robots" content="index, follow">
+
+<link rel="search" type="application/opensearchdescription+xml" title="CodeProject" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/info/OpenSearch.xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="apple-touch-icon" sizes="144x144" href="https://web.archive.org/web/20230221111750im_/https://www.codeproject.com/favicon/apple-touch-icon.png"> 
+<link rel="icon" type="image/png" sizes="32x32" href="https://web.archive.org/web/20230221111750im_/https://www.codeproject.com/favicon/favicon-32x32.png"> 
+<link rel="icon" type="image/png" sizes="16x16" href="https://web.archive.org/web/20230221111750im_/https://www.codeproject.com/favicon/favicon-16x16.png"> 
+<link rel="manifest" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/favicon/manifest.json"> 
+<link rel="mask-icon" href="https://web.archive.org/web/20230221111750im_/https://www.codeproject.com/favicon/safari-pinned-tab.svg" color="#ff9900">
+	<script type="application/ld+json">{
+  "@context": "https://web.archive.org/web/20230221111750/http://schema.org",
+  "@type": "TechArticle",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and"
+   },
+  "name": "C++ WinAPI Wrapper Object using thunks (x32 and x64)",
+  "headline": "C++ WinAPI Wrapper Object using thunks (x32 and x64)",
+  "url": "https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and",
+  "discussionUrl": "https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and#_comments",
+  "isFamilyFriendly": "true",
+  "image": "https://web.archive.org/web/20230221111750/https://codeproject.global.ssl.fastly.net/App_Themes/CodeProject/Img/Article100.png",
+  "keywords": "C++,Windows,Win32,Win64,Dev,Intermediate,Win7,Win8,Win8-Desktop,WinAPI,Win10",
+  "commentCount": "28",
+  "editor" : {
+    "@type" : "Person",
+    "name" : "Jon Campbell",
+    "url" : "https://web.archive.org/web/20230221111750/https://www.codeproject.com/script/Membership/View.aspx?mid=12629255"
+  },
+  "license": "https://web.archive.org/web/20230221111750/http://www.codeproject.com/info/cpol10.aspx",
+  "publisher" : {
+    "@type" : "Organization",
+    "name" : "CodeProject"
+  },
+  "description": "Using \"thunk\" technique to add this pointer as fifth parameter to WndProc call for x32 and x64",
+  "articleSection": "Win32",
+  "author" : [{
+      "@type" : "Person",
+      "name" : "Jon Campbell",
+      "url" : "https://web.archive.org/web/20230221111750/https://www.codeproject.com/script/Membership/View.aspx?mid=12629255"
+    }],
+  "datePublished": "2016-08-31",
+  "dateCreated": "2016-08-31",
+  "dateModified": "2016-12-06"
+,
+  "contentRating" : {
+    "@type" : "Rating",
+    "ratingValue" : 4.95,
+    "bestRating" : 5,
+    "worstRating" : 1
+  }
+}</script>
+
+<script type="application/ld+json">{
+  "@context": "https://web.archive.org/web/20230221111750/http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+    "@type": "ListItem",
+    "position": 1,
+    "item" : {
+      "@id" : "/script/Content/Tag.aspx?tags=desktop",
+      "name" : "Desktop Programming"
+    }
+  },{
+    "@type": "ListItem",
+    "position": 2,
+    "item" : {
+      "@id" : "/script/Content/Tag.aspx?tags=Win32",
+      "name" : "Win32"
+    }
+  }]
+}</script>
+
+
+	<!--<base target="_top">--><base href="." target="_top">
+	
+    
+
+
+<script type="text/javascript">
+function defrm () { /* thanks twitter */
+    document.write = '';
+    window.top.location = window.self.location;
+    setTimeout(function() { document.body.innerHTML = ''; }, 0);
+    window.self.onload = function(evt) { document.body.innerHTML = ''; };
+}
+
+if (window.top !== window.self) {
+    try {
+        if (window.top.location.host) { /* will throw for all except chrome */ }
+        else { defrm(); /* chrome */ }
+    } catch (ex) { defrm(); /* everyone else */ }
+}
+
+// Specific case where a site is screwing with us.
+if (typeof(DemoUrl) !== 'undefined') {
+    document.write(unescape('%3Cme') + 'ta http' + '-equiv="re' + 'fresh con' +
+                           'tent="1;url=' + DemoUrl + unescape('"%3CE'));
+}
+</script>
+	
+
+
+
+
+
+    <script async="" type="text/javascript" src="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/js"></script>
+    <script type="text/javascript">
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-YZNPNQ0F2S' );
+    </script>
+
+<style type="text/css"></style><style></style><link id="googleidentityservice" type="text/css" media="all" rel="stylesheet" href="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/style"><style id="googleidentityservice_button_styles">.qJTHM{-webkit-user-select:none;color:#202124;direction:ltr;-webkit-touch-callout:none;font-family:"Roboto-Regular",arial,sans-serif;-webkit-font-smoothing:antialiased;font-weight:400;margin:0;overflow:hidden;-webkit-text-size-adjust:100%}.ynRLnc{left:-9999px;position:absolute;top:-9999px}.L6cTce{display:none}.bltWBb{word-break:break-all}.hSRGPd{color:#1a73e8;cursor:pointer;font-weight:500;text-decoration:none}.Bz112c-W3lGp{height:16px;width:16px}.Bz112c-E3DyYd{height:20px;width:20px}.Bz112c-r9oPif{height:24px;width:24px}.Bz112c-uaxL4e{-webkit-border-radius:10px;border-radius:10px}.LgbsSe-Bz112c{display:block}.S9gUrf-YoZ4jf,.S9gUrf-YoZ4jf *{border:none;margin:0;padding:0}.fFW7wc-ibnC6b>.aZ2wEe>div{border-color:#4285f4}.P1ekSe-ZMv3u>div:nth-child(1){background-color:#1a73e8!important}.P1ekSe-ZMv3u>div:nth-child(2),.P1ekSe-ZMv3u>div:nth-child(3){background-image:linear-gradient(to right,rgba(255,255,255,.7),rgba(255,255,255,.7)),linear-gradient(to right,#1a73e8,#1a73e8)!important}.haAclf{display:inline-block}.nsm7Bb-HzV7m-LgbsSe{-webkit-border-radius:4px;border-radius:4px;-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-transition:background-color .218s,border-color .218s;transition:background-color .218s,border-color .218s;-webkit-user-select:none;-webkit-appearance:none;background-color:#fff;background-image:none;border:1px solid #dadce0;color:#3c4043;cursor:pointer;font-family:"Google Sans",arial,sans-serif;font-size:14px;height:40px;letter-spacing:0.25px;outline:none;overflow:hidden;padding:0 12px;position:relative;text-align:center;vertical-align:middle;white-space:nowrap;width:auto}@media screen and (-ms-high-contrast:active){.nsm7Bb-HzV7m-LgbsSe{border:2px solid windowText;color:windowText}}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe{font-size:14px;height:32px;letter-spacing:0.25px;padding:0 10px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe{font-size:11px;height:20px;letter-spacing:0.3px;padding:0 8px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe{padding:0;width:40px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe.pSzOP-SxQuSe{width:32px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe.purZT-SxQuSe{width:20px}.nsm7Bb-HzV7m-LgbsSe.JGcpL-RbRzK{-webkit-border-radius:20px;border-radius:20px}.nsm7Bb-HzV7m-LgbsSe.JGcpL-RbRzK.pSzOP-SxQuSe{-webkit-border-radius:16px;border-radius:16px}.nsm7Bb-HzV7m-LgbsSe.JGcpL-RbRzK.purZT-SxQuSe{-webkit-border-radius:10px;border-radius:10px}.nsm7Bb-HzV7m-LgbsSe.MFS4be-Ia7Qfc{border:none;color:#fff}.nsm7Bb-HzV7m-LgbsSe.MFS4be-v3pZbf-Ia7Qfc{background-color:#1a73e8}.nsm7Bb-HzV7m-LgbsSe.MFS4be-JaPV2b-Ia7Qfc{background-color:#202124;color:#e8eaed}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{height:18px;margin-right:8px;min-width:18px;width:18px}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{height:14px;min-width:14px;width:14px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{height:10px;min-width:10px;width:10px}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-Bz112c{margin-left:8px;margin-right:-4px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{margin:0;padding:10px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe.pSzOP-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{padding:8px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe.purZT-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{padding:4px}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{-webkit-border-top-left-radius:3px;border-top-left-radius:3px;-webkit-border-bottom-left-radius:3px;border-bottom-left-radius:3px;display:-webkit-box;display:-webkit-flex;display:flex;justify-content:center;-webkit-align-items:center;align-items:center;background-color:#fff;height:36px;margin-left:-10px;margin-right:12px;min-width:36px;width:36px}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf .nsm7Bb-HzV7m-LgbsSe-Bz112c,.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf .nsm7Bb-HzV7m-LgbsSe-Bz112c{margin:0;padding:0}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{height:28px;margin-left:-8px;margin-right:10px;min-width:28px;width:28px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{height:16px;margin-left:-6px;margin-right:8px;min-width:16px;width:16px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{-webkit-border-radius:3px;border-radius:3px;margin-left:2px;margin-right:0;padding:0}.nsm7Bb-HzV7m-LgbsSe.JGcpL-RbRzK .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{-webkit-border-radius:18px;border-radius:18px}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe.JGcpL-RbRzK .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{-webkit-border-radius:14px;border-radius:14px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe.JGcpL-RbRzK .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{-webkit-border-radius:8px;border-radius:8px}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-bN97Pc-sM5MNb{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-direction:row;flex-direction:row;justify-content:space-between;-webkit-flex-wrap:nowrap;flex-wrap:nowrap;height:100%;position:relative;width:100%}.nsm7Bb-HzV7m-LgbsSe .oXtfBe-l4eHX{justify-content:center}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-BPrWId{-webkit-flex-grow:1;flex-grow:1;font-family:"Google Sans",arial,sans-serif;font-weight:500;overflow:hidden;text-overflow:ellipsis;vertical-align:top}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe .nsm7Bb-HzV7m-LgbsSe-BPrWId{font-weight:300}.nsm7Bb-HzV7m-LgbsSe .oXtfBe-l4eHX .nsm7Bb-HzV7m-LgbsSe-BPrWId{-webkit-flex-grow:0;flex-grow:0}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-MJoBVe{-webkit-transition:background-color .218s;transition:background-color .218s;bottom:0;left:0;position:absolute;right:0;top:0}.nsm7Bb-HzV7m-LgbsSe:hover,.nsm7Bb-HzV7m-LgbsSe:focus{-webkit-box-shadow:none;box-shadow:none;border-color:#d2e3fc;outline:none}.nsm7Bb-HzV7m-LgbsSe:hover .nsm7Bb-HzV7m-LgbsSe-MJoBVe,.nsm7Bb-HzV7m-LgbsSe:focus .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(66,133,244,.04)}.nsm7Bb-HzV7m-LgbsSe:active .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(66,133,244,.1)}.nsm7Bb-HzV7m-LgbsSe.MFS4be-Ia7Qfc:hover .nsm7Bb-HzV7m-LgbsSe-MJoBVe,.nsm7Bb-HzV7m-LgbsSe.MFS4be-Ia7Qfc:focus .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(255,255,255,.24)}.nsm7Bb-HzV7m-LgbsSe.MFS4be-Ia7Qfc:active .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(255,255,255,.32)}.nsm7Bb-HzV7m-LgbsSe .n1UuX-DkfjY{-webkit-border-radius:50%;border-radius:50%;display:-webkit-box;display:-webkit-flex;display:flex;height:20px;margin-left:-4px;margin-right:8px;min-width:20px;width:20px}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId{font-family:"Roboto";font-size:12px;text-align:left}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .ssJRIf,.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff .fmcmS{overflow:hidden;text-overflow:ellipsis}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;color:#5f6368;fill:#5f6368;font-size:11px;font-weight:400}.nsm7Bb-HzV7m-LgbsSe.jVeSEe.MFS4be-Ia7Qfc .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff{color:#e8eaed;fill:#e8eaed}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff .Bz112c{height:18px;margin:-3px -3px -3px 2px;min-width:18px;width:18px}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{-webkit-border-top-left-radius:0;border-top-left-radius:0;-webkit-border-bottom-left-radius:0;border-bottom-left-radius:0;-webkit-border-top-right-radius:3px;border-top-right-radius:3px;-webkit-border-bottom-right-radius:3px;border-bottom-right-radius:3px;margin-left:12px;margin-right:-10px}.nsm7Bb-HzV7m-LgbsSe.jVeSEe.JGcpL-RbRzK .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{-webkit-border-radius:18px;border-radius:18px}.L5Fo6c-sM5MNb{border:0;display:block;left:0;position:relative;top:0}.L5Fo6c-bF1uUb{-webkit-border-radius:4px;border-radius:4px;bottom:0;cursor:pointer;left:0;position:absolute;right:0;top:0}.L5Fo6c-bF1uUb:focus{border:none;outline:none}sentinel{}</style></head>	
+
+<body class="other other0"><div class="cc-revoke cc-bottom cc-animate cc-color-override--316233370" style="display: none;">Cookie Policy</div><div role="dialog" aria-live="polite" aria-label="cookieconsent" aria-describedby="cookieconsent:desc" class="cc-window cc-banner cc-type-opt-in-out cc-theme-edgeless cc-bottom cc-color-override--316233370 " style=""><!--googleoff: all--><span id="cookieconsent:desc" class="cc-message">Like every other website we use cookies. By using our site you acknowledge that you have read and understand our <a href="https://web.archive.org/web/20230221111750mp_/https://www.codeproject.com/info/cookie.aspx">Cookie Policy</a>, <a href="https://web.archive.org/web/20230221111750mp_/https://www.codeproject.com/info/privacy.aspx">Privacy Policy</a>, and our <a href="https://web.archive.org/web/20230221111750mp_/https://www.codeproject.com/info/TermsOfUse.aspx">Terms of Service</a>. <a aria-label="learn more about cookies" role="button" tabindex="0" class="cc-link" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/info/privacy.aspx" rel="noopener noreferrer nofollow" target="_blank">Learn more</a></span><div class="cc-compliance cc-highlight"><a aria-label="dismiss cookie message" role="button" tabindex="0" class="cc-btn cc-dismiss">Ask me later</a><a aria-label="deny cookies" role="button" tabindex="0" class="cc-btn cc-deny">Decline</a><a aria-label="allow cookies" role="button" tabindex="0" class="cc-btn cc-allow">Allow cookies</a></div><!--googleon: all--></div><!-- BEGIN WAYBACK TOOLBAR INSERT -->
+<script>__wm.rw(0);</script>
+<div id="wm-ipp-base" lang="en" style="display: block; direction: ltr; height: 67px;" toolbar-mode="auto"><template shadowrootmode="closed"><div id="wm-ipp" style="position:fixed;left:0;top:0;right:0;">
+<div id="donato" style="position:relative;width:100%;height:0;">
+  <div id="donato-base">
+    <iframe id="donato-if" src="https://archive.org/includes/donate.php?as_page=1&amp;platform=wb&amp;referer=https%3A//web.archive.org/web/20230221111750/https%3A//www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and%3Fdisplay%3DPrint" scrolling="no" frameborder="0" style="width:100%; height:100%">
+    </iframe>
+  </div>
+</div><div id="wm-ipp-inside">
+  <div id="wm-toolbar" style="position:relative;display:flex;flex-flow:row nowrap;justify-content:space-between;" nav="async">
+    <div id="wm-logo" style="/*width:110px;*/padding-top:12px;">
+      <a href="https://web.archive.org/web/" title="Wayback Machine home page"><img src="https://web-static.archive.org/_static/images/toolbar/wayback-toolbar-logo-200.png" srcset="https://web-static.archive.org/_static/images/toolbar/wayback-toolbar-logo-100.png, https://web-static.archive.org/_static/images/toolbar/wayback-toolbar-logo-150.png 1.5x, https://web-static.archive.org/_static/images/toolbar/wayback-toolbar-logo-200.png 2x" alt="Wayback Machine" style="width:100px" border="0"></a>
+    </div>
+    <div class="c" style="display:flex;flex-flow:column nowrap;justify-content:space-between;flex:1;">
+      <form class="u" style="display:flex;flex-direction:row;flex-wrap:nowrap;" target="_top" method="get" action="https://web.archive.org/web/submit" name="wmtb" id="wmtb"><input type="text" name="url" id="wmtbURL" value="https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print" onfocus="this.focus();this.select();" style="flex:1;" autocomplete="off"><input type="hidden" name="type" value="replay"><input type="hidden" name="date" value="20230221111750"><input type="submit" value="Go">
+      </form>
+      <div style="display:flex;flex-flow:row nowrap;align-items:flex-end;">
+                <div class="s" id="wm-nav-captures" style="flex:1;"><a class="t" href="https://web.archive.org/web/*/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print" title="See a list of every capture for this URL">2 captures</a><div class="r" title="Timespan for captures of this URL">16 Sep 2016 - 21 Feb 2023</div></div>
+        <div class="k">
+          <a href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print" id="wm-graph-anchor">
+            <div id="wm-ipp-sparkline" title="Explore captures for this URL" style="position: relative">
+              <canvas id="wm-sparkline-canvas" width="775" height="27" border="0"></canvas>
+            <div class="yt" style="display: none; width: 25px; height: 27px;"></div><div class="mt" style="display: none; width: 2px; height: 27px;"></div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="n">
+      <table>
+        <tbody>
+          <!-- NEXT/PREV MONTH NAV AND MONTH INDICATOR -->
+          <tr class="m">
+            <td class="b" nowrap="nowrap"><a href="https://web.archive.org/web/20160916110404/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print" title="11:04:04 Sep 16, 2016">Sep</a></td>
+            <td class="c" id="displayMonthEl" title="You are here: 11:17:50 Feb 21, 2023">FEB</td>
+            <td class="f" nowrap="nowrap">Mar</td>
+          </tr>
+          <!-- NEXT/PREV CAPTURE NAV AND DAY OF MONTH INDICATOR -->
+          <tr class="d">
+            <td class="b" nowrap="nowrap"><a href="https://web.archive.org/web/20160916110404/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print" title="11:04:04 Sep 16, 2016"><span class="ta"></span></a></td>
+            <td class="c" id="displayDayEl" style="width:34px;font-size:22px;white-space:nowrap;" title="You are here: 11:17:50 Feb 21, 2023">21</td>
+            <td class="f" nowrap="nowrap"><span class="ta"></span></td>
+          </tr>
+          <!-- NEXT/PREV YEAR NAV AND YEAR INDICATOR -->
+          <tr class="y">
+            <td class="b" nowrap="nowrap"><a href="https://web.archive.org/web/20160916110404/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print" title="11:04:04 Sep 16, 2016">2016</a></td>
+            <td class="c" id="displayYearEl" title="You are here: 11:17:50 Feb 21, 2023">2023</td>
+            <td class="f" nowrap="nowrap">2024</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="r" style="display:flex;flex-flow:column nowrap;align-items:flex-end;justify-content:space-between;">
+      <div id="wm-btns" style="text-align:right;height:23px;">
+                <span class="xxs">
+          <div id="wm-save-snapshot-success">success</div>
+          <div id="wm-save-snapshot-fail">fail</div>
+          <a id="wm-save-snapshot-open" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print#" title="Share via My Web Archive" style="display: none;">
+            <span class="iconochive-web"></span>
+          </a>
+          <a href="https://archive.org/account/login.php" title="Sign In" id="wm-sign-in" style="display: inline-block;">
+            <span class="iconochive-person"></span>
+          </a>
+          <span id="wm-save-snapshot-in-progress" class="iconochive-web" style="display: none;"></span>
+        </span>
+                <a class="xxs" href="https://help.archive.org/help/category/the-wayback-machine/" title="Get some help using the Wayback Machine" style="top:-6px;"><span class="iconochive-question" style="color:rgb(87,186,244);font-size:160%;"></span></a>
+        <a id="wm-tb-close" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print#close" style="top:-2px;" title="Close the toolbar"><span class="iconochive-remove-circle" style="color:#888888;font-size:240%;"></span></a>
+      </div>
+      <div id="wm-share" class="xxs">
+        <a href="https://web.archive.org/web/20230221111750/http://web.archive.org/screenshot/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print" id="wm-screenshot" title="screenshot" style="visibility: hidden;">
+          <span class="wm-icon-screen-shot"></span>
+        </a>
+        <a href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print#" id="wm-video" title="video">
+          <span class="iconochive-movies"></span>
+        </a>
+        <a id="wm-share-facebook" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print#" data-url="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print" title="Share on Facebook" style="margin-right:5px;" target="_blank"><span class="iconochive-facebook" style="color:#3b5998;font-size:160%;"></span></a>
+        <a id="wm-share-twitter" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print#" data-url="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print" title="Share on Twitter" style="margin-right:5px;" target="_blank"><span class="iconochive-twitter" style="color:#1dcaff;font-size:160%;"></span></a>
+      </div>
+      <div style="padding-right:2px;text-align:right;white-space:nowrap;">
+        <a id="wm-expand" class="wm-btn wm-closed" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print#expand"><span id="wm-expand-icon" class="iconochive-down-solid"></span> <span class="xxs" style="font-size:80%;">About this capture</span></a>
+      </div>
+    </div>
+  </div>
+    <div id="wm-capinfo" style="border-top:1px solid #777;display:none; overflow: hidden">
+        <div id="wm-capinfo-notice" source="api"></div>
+                <div id="wm-capinfo-collected-by">
+    <div style="background-color:#666;color:#fff;font-weight:bold;text-align:center;padding:2px 0;">COLLECTED BY</div>
+    <div style="padding:3px;position:relative" id="wm-collected-by-content">
+      <div style="display:inline-block;vertical-align:top;width:49%;">
+			<span class="c-logo" style="background-image:url(https://archive.org/services/img/save-page-now-outlinks)"></span>
+		<div>Collection: <a style="color:#33f;" href="https://archive.org/details/save-page-now-outlinks" target="_new"><span class="wm-title">Save Page Now Outlinks</span></a></div>
+	      </div>
+    </div>
+    </div>
+    <div id="wm-capinfo-timestamps">
+    <div style="background-color:#666;color:#fff;font-weight:bold;text-align:center;padding:2px 0;" title="Timestamps for the elements of this page">TIMESTAMPS</div>
+    <div>
+      <div id="wm-capresources" style="margin:0 5px 5px 5px;max-height:250px;overflow-y:scroll !important"></div>
+      <div id="wm-capresources-loading" style="text-align:left;margin:0 20px 5px 5px;display:none"><img src="https://web-static.archive.org/_static/images/loading.gif" alt="loading"></div>
+    </div>
+    </div>
+  </div></div></div><link rel="stylesheet" type="text/css" href="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/banner-styles.css"><link rel="stylesheet" type="text/css" href="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/iconochive.css"><div class="wb-autocomplete-suggestions " style="left: 135px; top: 23px; width: 1109px;"></div></template>
+</div><div id="wm-ipp-print">The Wayback Machine - https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print</div>
+<script type="text/javascript">//<![CDATA[
+__wm.bt(775,27,25,2,"web","https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print","20230221111750",1996,"https://web-static.archive.org/_static/",["https://web-static.archive.org/_static/css/banner-styles.css?v=1utQkbB3","https://web-static.archive.org/_static/css/iconochive.css?v=3PDvdIFv"], false);
+  __wm.rw(1);
+//]]></script>
+<!-- END WAYBACK TOOLBAR INSERT -->
+ 
+
+	<div id="ctl00_OneTap_OneTap">
+    <div id="g_id_onload" data-client_id="857795997829.apps.googleusercontent.com" data-login_uri="/script/Membership/OAuthLogOn.aspx?auth=Google">
+    </div>
+</div>
+
+
+
+	<a class="access-link" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=Print#Main"><img alt="Click here to Skip to main content" src="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/t.gif"></a>
+
+
+
+
+<div class="page-background">
+
+	
+	
+
+	
+
+	
+    <div id="ctl00_STM" class="site-top-menu fluid">
+        <div class="main-content">
+            
+        </div>
+    </div>
+
+	
+    <div id="ctl00_SH" class="site-header fluid">
+        <div class="main-content">
+            <div class="logo"><a href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/"><img id="ctl00_Logo" tabindex="1" title="CodeProject" src="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/logo250x135.gif" alt="Home" height="135" width="250" border="0"></a></div>
+            <div class="promo"></div>
+        </div>
+    </div>
+
+	
+			
+	
+
+	<div id="A" class="container-content-wrap fluid print"> 
+
+	<div class="container-content">
+
+        
+		<div class="clearfix">
+			<div class="container-breadcrumb float-left ">
+				<div><a rel="nofollow" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/script/Content/SiteMap.aspx">Articles</a> / <a rel="nofollow" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/script/Content/Tag.aspx?tags=desktop">Desktop Programming</a> / <a rel="nofollow" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/script/Content/Tag.aspx?tags=Win32">Win32</a></div>
+			</div>
+
+            <div class="float-left">
+				
+			</div>
+
+			<div class="edit-links float-right">
+				
+			</div>
+
+			<div class="article-nav float-right">
+				
+			</div>
+		</div>
+
+        
+		<div class="extended article-container-parts">
+
+			
+		    
+            
+
+			
+			<div id="AT" class="article-container  fluid tight"> 
+
+				<div class="article">
+
+					<form name="aspnetForm" method="post" action="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/View.aspx?display=Print" id="aspnetForm" style="margin:0;padding:0">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="POF5wKpyXlDJFrl8z5D6OA711VTT0LGPdpyb921mq66SutlpT6yz76pYhBbmhYjKWaFd8gNNUKQBhHdFJXpYah/j5jBI/nKin4FSYFZcFELNWYjurpm+LkOktYKZY6FvxWVUeBAb/P+/6/0j9XAc+NlcBEOo2iLuLW2q+8mVUVntrK8ay1BqWQ8CXpH1nFB1drbElOQeRLPyB+HuvIbSKrnhFEpgMqEb4/bNYIF3WoUJp4QFfsS64m1xvm3WXdhdT458jwmhax4ZBfWjzgN2xfMvFe7DcNjkPPPQof9ietm77jn/GlvFcGAlLWfQR/Q2wur38D23/j64LA+etIAWcFxYKXMzCJvEKzsjwhGSipSQ6JGv3ltnTqmIDan2lBOztawqu9hxRkEPpdC14M6vFP+UToxO6q7AQNPqa3sRTM5QI/n4/OxRojwfWej/eWnSjyAjgG44Zq2UoyAhvi+1fUl/Ev0rlPwuLrlgfwNHsxnHT5tRXymAw+ldT7wK3WJocQFAiNhLF5vKgFN9NjQuYdLcEvh9mO4Ju4ivFCsJ1pK869DVamWJxy8YvY7gMhnAcG0wfwHJUFVEVeCYLebVCjDSwqfy8sIE+yiuXGF3FJswhm4IUsi2pFheupqX8bibbxU22yvUPXTNcpUPzy44DiyjEtttNqIBTenMPI607kpiO6Y8RE4CaxpXAMO+Nxeyz3iMTk4/N9K9nSIOYCXeDBLuIWozuowGL4qo/Bfh26Pxypm9LQcKzQpXudyr6avxM9q0miaC9/oGI1e/Al6QQ2DaKVpxGBmsQkvaoW5LuwvG05jXiDODPTWySvPG2RJqkx6BziR3godsLaXrFOcLSYp/W2sn7lB7m7afg0HT6jsEfkD/wqtM2gXb48IdbpIfH6GP4jTxuO6qS/XrY3lV4kUkq/THebJZccePoIXRo8t25zTCWSR86lzt2KnEOZUDRtpVhzJop6zH3oZRGXioE3MyElySAOKbutBnSYcwD/zhjsANa5yM5HVHkXlJHntONIPmSqxKxlxotaMR2Qh5oRsyNQXhpBdcJ1VwF8yoHmpc6HSJ+y4lRWzyZnVk+UTQsftdh+qXi0UJWdTuJcqDHuBI1VcRSyquDbUJFzAVG5NSgD+7FHA+GInY4KW+0N2nAAAMuT2pwtaQX96yQDJwzUtXkML8GCe1eiTKHeMjUxJQu904DPJqA02pF3mWrABWFySQfKA55th8UpwmQC8Wx37WZF+SqXoTFh8ugOT+jZAkcqz1NghcVSoQuPdqFrlvEzeXv81TYVu0lX7kxKDVudG44h7BiX5RV7UUHyHM4jICEPJOOZFVrr7Qos0nDSMqLVAj3KyjiYIES7wHBZeegZhAuyAR/Gn1jgnS8ehORA0P36dqA2aIS8UOxs5XG86Dakq29lzFb1/65nl3Hh7NyshLAdMw9Vjr0ixDaQuw/AtwAjTuKH36SkASByspzAIjxQ464yVy0Y2+TATnHbWLWfvQnMpU+jbScFXvDjlC9KYruLMeCGXyWZitWlzX11G7nakVbvlCygrhbCr3IQGE4wBYgDWPLuZRcvruA+QSULRYmzhndEgPStgW9HGQKKJONS6yvhwv01PBVSC+z5c3zaO9XdDtKf+OUnk2G9RBB5fzLvjgWU4F6yZt1G0XuzXjibrp6B7PDCqri7xwGW1RRYC/FSf8fJw3iLV3ndTN8r1R86VGX5O7xSbpihepv5XLYt5mmIw6X+H11P76xJqu9xK8IrhejP+LbUvdkxQs2BfoWPR9FH6NPxDOx8l8g4z1rN96AQm28sLRHekp1wYsgQK26Rgf+lhKpkGECrHOp3J8dFCloWZLFE4YDezM7XgFOspj+h/9+4cRX9I18wld8KiPbhnxPbmop4qok/1WGqt4wm3emq1F8lIjD4hZVNRMPCtNI7sUkBO3gnDLjr1pGyiJSBySMafkdGQSHcbp1EXNa5xdPQq12DL/iwk5u4zZukJ3I3FtzqNw4AZnC8e5aRVhclZ9c7n96W+xurBwmZl9RtKXmHQZaQK6evLxb6UdBeuBS8Lg4NDe/V9uhMqXGPyT44r+2Zt2pU9ethkdpunQOxNKSIudoGMr2wbSodHrQdvbrgIzxUGYGgp+v4UVKZou+jaQ+EqMUMvXeWSdrL7Kon3hxdDt0zjezYfz22+Hx89o7Pme4ZKNT8G/tDs7j3TrGAKsKFtM6pN/uF64c4qOk8h0nVUqmlz95hna1WjHZd+3x6d9Dvowi/LIIxs+jqPdQu/xzdLjd2nA6LrlMYxjbNRnfFu/O3FpIc04IRSxKtiQ4jqmlOIx5Z8aNq1fpgW7pq5ISD7OmWhcqriziIgilzVU4cgCF3rYcUCS8gJlirLX1q48DrBvJUzfomL8gTbajCc=">
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="10C1FD69">
+
+					
+					 
+					<div class="header">
+					    <a name="Main"></a>
+
+					    
+					    <a name="_articleTop" id="_articleTop"></a>
+					    <div class="title">
+					        <h1 id="ctl00_ArticleTitle">C++ WinAPI Wrapper Object using thunks (x32 and x64)</h1>
+					    </div>
+
+                        <div>
+					        
+					        <div class="entry flex-container">
+
+								<div id="ctl00_avatarWrap" class="avatar-wrap align-center">
+									<img src="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/c81fadfe921c68a430f8bc2bc3ba5de9.png" id="ctl00_avatar" class="avatar">
+								</div>
+
+                                <div class="flex-item" style="flex:1 1 auto">
+                                    <div class="flex-container" style="justify-content:space-between;flex-wrap:wrap-reverse">
+                                       <span id="ctl00_Authors" class="author flex-item"><a href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/script/Membership/View.aspx?mid=12629255" rel="author">Jon Campbell</a></span> 
+
+                                        <div class="flex-item" style="margin-top:-4px;">
+                                            
+                                        </div>
+                                    </div>
+
+                                    <div class="flex-container">
+                                        <span id="ctl00_LastUpdated" class="date flex-item-tight" title="Date last updated">6 Dec 2016</span><a id="ctl00_LicenseLink" title="The Code Project Open License (CPOL)" class="license flex-item-tight" href="https://web.archive.org/web/20230221111750/http://www.codeproject.com/info/cpol10.aspx">CPOL</a><span id="ctl00_ReadingTime" class="stats flex-item-tight">14 min read</span>
+                                    </div>
+                                </div>
+					        </div>
+
+                            
+
+                        </div>
+
+                        <div id="ctl00_DescriptionSpot" class="summary">Using "thunk" technique to add this pointer as fifth parameter to WndProc call for x32 and x64</div><span id="ctl00_ThumbnailUrl" class="date" content="https://codeproject.global.ssl.fastly.net/script/Articles/Images/article100x80.png"></span>			
+
+                    </div>
+                    
+					
+					
+
+					
+
+					
+					
+
+					
+					
+
+						
+					
+
+					
+
+						
+						<div id="contentdiv" class="text">
+						
+
+
+
+<h2>Introduction</h2>
+
+<p>This article presents an overview of a technique known as "thunking" as a means to instantiate the WinAPI in a C++ object. While there are various methodologies for such an implementation, this article describes a method of intercepting the <code>WndProc</code> call and appending the <code>this</code> pointer to a fifth parameter on the function call. It uses one thunk and only one function call and has code for both x32 and x64.</p>
+
+<h2>Background</h2>
+
+<p>The WinAPI implementation was introduced before C++ and OOP became popular. Attempts such as ATL, have been made to make it more class and object orientated. The main stumbling block is that the message handling procedure (typically known as <code>WndProc</code>) is not called as part of the application but is called from outside by Windows itself. This requires that the function be global and in the case of a C++ member function, it must be declared <code>static</code>. The result is that when the application enters <code>WndProc</code>, it does not have a pointer to the particular instance of the object to which to call any additional handler functions.</p>
+
+<p>This means that any C++ OOP approach must solve for determining from a <code>static</code> member function which object method the message processing should be passed to.</p>
+
+<p>Some options include:</p>
+
+<ol>
+	<li>Only design for a single window instance. The message processor can be global or namespace-scoped.</li>	<li>One can use the extra memory bits provided by <code>cbClsExtra</code> or <code>cbWndExtra</code> to store a pointer to the correct object.</li>	<li>Add a property to the window which is a pointer to the object and use <code>GetProp</code> to retrieve it.</li>	<li>Maintain a look-up table that references the pointer to the object.</li>	<li>Use a method known as a “<em>thunk</em>”.</li></ol>
+
+<p>Each has upsides and downsides.</p>
+
+<ol>
+	<li>You are limited to a single window and the code cannot be reused. This may be fine for simple applications but going to the effort of encapsulation within an object, you might as well forgo it and stick with the standard template.</li>	<li>The method is “slow” and requires overhead to make the call to get the pointer from the extra bits each time a message comes through. In addition, it reduces reusability of the code as it hinges on these values not being overwritten or used for other purposes through the life of the window. On the other hand, it is a straightforward and easy implementation.</li>	<li>Slower than number 2 and introduces similar overhead, but you do eliminate the potential of data being overwritten (though you need to ensure the property has a unique name so it will not conflict with any other added properties).</li>	<li>Here, we run into performance and overhead issues as the look-up table grows, and this lookup needs to happen each time the message processor function is called. It does allow for the function to be a <code>private static</code> member.</li>	<li>This is somewhat tricky to implement, but provides for low overhead, better performance over the other methods and allows for enhanced flexibility and suitable to any OOP design style.</li></ol>
+
+<p>The truth is that a good deal of applications really don't need anything fancy and can get away with using a more conventional approach. However, if you want to build an extensible framework with low overhead, however, then method 5 provides the best option and this article will present an overview of how to actually approach such a design.</p>
+
+<h2>Using the Code</h2>
+
+<p>A thunk is a piece of executing code located in memory. It has the potential to change the executing code at the moment of execution. The idea is to place a small piece of code into memory and then have it execute and modify the running code elsewhere. For our purposes, we want to capture the executable address of the message processing member function and substitute it with the originally registered function and encode the object’s address with the function so that it can properly call the correct non-static member function next in the message processing queue.</p>
+
+<p>First, let’s create our template for this project. We’ll need a main file that will contain the <code>wWinMain</code> function.</p>
+
+<div class="pre-lang" id="premain281127"><div>C++</div><div class="pre-action-link"><span id="copycode281127" class="copy-code" data-index="281127" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre281127" style="margin-top:0;" class="lang-cplusplus" data-language="C++" data-allowshrink="True" data-collapse="False"><span class="code-comment">// appmain.cpp : Defines the entry point for the application.
+</span><span class="code-comment">//
+</span> 
+<span class="code-keyword">#include</span><span class="code-preprocessor"> <span class="code-string">"</span><span class="code-string">stdafx.h"</span>
+</span><span class="code-keyword">#include</span><span class="code-preprocessor"> <span class="code-string">"</span><span class="code-string">AppWin.h"</span>
+</span> 
+ 
+<span class="code-keyword">int</span> APIENTRY wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, 
+_In_ LPWSTR    lpCmdLine, _In_ <span class="code-keyword">int</span> nCmdShow)
+{
+    UNREFERENCED_PARAMETER(hPrevInstance);
+    UNREFERENCED_PARAMETER(lpCmdLine);
+}</pre>
+
+<p>Now our <em>AppWin.h</em> and <em>AppWin.cpp</em> files and create an empty class structure.</p>
+
+<div class="pre-lang" id="premain739101"><div>C++</div><div class="pre-action-link"><span id="copycode739101" class="copy-code" data-index="739101" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre739101" style="margin-top:0;" class="lang-cplusplus" data-language="C++" data-allowshrink="True" data-collapse="False"><span class="code-comment">// AppWin.h : header file for the AppWinClass
+</span><span class="code-comment">//
+</span> 
+<span class="code-preprocessor">#pragma once
+</span> 
+<span class="code-keyword">#include</span><span class="code-preprocessor"> <span class="code-string">"</span><span class="code-string">resource.h"</span>
+</span> 
+<span class="code-keyword">class</span> AppWinClass {
+public:
+    AppWinClass(){}
+    ~AppWinClass(){}
+ 
+private:
+};
+
+<span class="code-comment">// AppWin.cpp : implementation of AppWinClass
+</span><span class="code-comment">//
+</span> 
+<span class="code-keyword">#include</span><span class="code-preprocessor"> <span class="code-string">"</span><span class="code-string">stdafx.h"</span>
+</span><span class="code-keyword">#include</span><span class="code-preprocessor"> <span class="code-string">"</span><span class="code-string">AppWin.h"</span>
+</span> 
+AppWinClass::AppWinClass() {}
+AppWinClass::~AppWinClass() {}</pre>
+
+<p>We’ll need to setup our object with all of the necessary elements that are required for the window to be created. The first element is registering the <code>WNDCLASSEX</code> structure. Some of the elements in <code>WNDCLASSEX</code> should be allowed to be changed by the code instantiating the object, but some fields we want to reserve to the object to control.</p>
+
+<p>An option here is to define a “<code>struct</code>” with the elements we are allowing a user to define themselves and then pass that to a function to copy into the <code>WNDCLASSEX</code> structure that will be registered or to just pass the elements as part of the function call. If we use a “<code>struct</code>”, the data elements could be reused elsewhere possibly. Of course, a <code>struct</code> takes up memory and if we are using the elements only once, that’s not very efficient. One could simply pass the elements as part of the function call and reduce the scope to just that function and being more efficient. But we would need to pass at least 20 parameters and then perform checks for each on their value.</p>
+
+<p>Here, we will declare default values within our creation function and then declare a “<code>struct</code>” outside of our class where if the user wants to adjust the defaults, they can and they can manage the lifecycle of that structure. The user just declares to the function whether they will pass the <code>struct</code> and update default values or just go with the defaults. So, we declare the following function:</p>
+
+<div class="pre-lang" id="premain486216"><div>C++</div><div class="pre-action-link"><span id="copycode486216" class="copy-code" data-index="486216" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre486216" style="margin-top:0;" class="lang-cplusplus" data-language="C++" data-allowshrink="True" data-collapse="False"><span class="code-keyword">int</span> AppWinClass::Create(HINSTANCE hInstance, <span class="code-keyword">int</span> nCmdShow, AppWinStruct* varStruct)</pre>
+
+<p><code>hInstance</code> is used throughout the creation process and <code>nCmdShow</code> is passed as part of the <code>ShowWindow</code> call.</p>
+
+<p>So we begin our function by checking if we received our <code>AppWinStruct</code> and if not, we load our <code>WNCLASSEX</code> structure with defaults, otherwise we accept what <code>AppWinStruct</code> provided.</p>
+
+<div class="pre-lang" id="premain563922"><div>C++</div><div class="pre-action-link"><span id="copycode563922" class="copy-code" data-index="563922" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre563922" style="margin-top:0;" class="lang-cplusplus" data-language="C++" data-allowshrink="True" data-collapse="False"><span class="code-keyword">int</span> AppWinClass::Create(HINSTANCE hInstance, <span class="code-keyword">int</span> nCmdShow = NULL, AppWinStruct* varStruct = <span class="code-keyword">nullptr</span>)
+{  
+    WNDCLASSEX wcex; <span class="code-comment">//initialize our WNDCLASSEX
+</span>    wcex.cbSize      = <span class="code-keyword">sizeof</span>(WNDCLASSEX);
+    wcex.hInstance      = hInstance;
+    wcex.lpfnWndProc = ;
+    <span class="code-keyword">if</span> (!varStruct) <span class="code-comment">//default values
+</span>    {
+        varStruct = <span class="code-keyword">new</span> AppWinStruct;
+        wcex.style            = CS_HREDRAW | CS_VREDRAW;
+        wcex.cbClsExtra    = <span class="code-digit">0</span>;
+        wcex.cbWndExtra    = <span class="code-digit">0</span>;
+        wcex.hIcon            = LoadIcon(<span class="code-keyword">nullptr</span>, IDI_APPLICATION);
+        wcex.hCursor        = LoadCursor(<span class="code-keyword">nullptr</span>, IDC_ARROW);
+        wcex.hbrBackground = (HBRUSH)(COLOR_WINDOW + <span class="code-digit">1</span>);
+        wcex.lpszMenuName  = <span class="code-keyword">nullptr</span>;
+        wcex.lpszClassName = L<span class="code-string">"</span><span class="code-string">Window"</span>;
+        wcex.hIconSm        = NULL;        
+    }
+    <span class="code-keyword">else</span>
+    { <span class="code-comment">//user defined
+</span>        wcex.style            = varStruct-<span class="code-keyword">&gt;</span>style;
+        wcex.cbClsExtra    = varStruct-<span class="code-keyword">&gt;</span>cbClsExtra;
+        wcex.cbWndExtra    = varStruct-<span class="code-keyword">&gt;</span>cbWndExtra;
+        wcex.hIcon            = varStruct-<span class="code-keyword">&gt;</span>hIcon;
+        wcex.hCursor        = varStruct-<span class="code-keyword">&gt;</span>hCursor;
+        wcex.hbrBackground = varStruct-<span class="code-keyword">&gt;</span>hbrBackground;
+        wcex.lpszMenuName  = varStruct-<span class="code-keyword">&gt;</span>lpszMenuName;
+        wcex.lpszClassName = varStruct-<span class="code-keyword">&gt;</span>lpszClassName;
+        wcex.hIconSm        = varStruct-<span class="code-keyword">&gt;</span>hIconSm;
+    }</pre>
+
+<p>Note that we are missing our declaration for <code>wcex.lpfnWndProc</code>. This variable will register our message processing function. Because of the setup, this function must be <code>static</code> and hence will not be able to call specific functions of the object to handle message processing for specific messages. A typical <code>WNDPROC</code> function header looks like this:</p>
+
+<div class="pre-lang" id="premain318304"><div>C++</div><div class="pre-action-link"><span id="copycode318304" class="copy-code" data-index="318304" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre318304" style="margin-top:0;" class="lang-cplusplus" data-language="C++" data-allowshrink="True" data-collapse="False">LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)</pre>
+
+<p>Eventually, we will use a <em>thunk</em> to essentially overload the function call with a 5<sup>th</sup> parameter we will insert that will be a pointer to our objext's <code>this</code>. Before we do that, we'll declare our <code>WndProc</code> function. This is just a standard <code>WndProc</code> function providing handling of <code>PAINT </code>and <code>DESTROY</code> message -- just enough to get a window up.</p>
+
+<div class="pre-lang" id="premain528344"><div>C++</div><div class="pre-action-link"><span id="copycode528344" class="copy-code" data-index="528344" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre528344" style="margin-top:0;" class="lang-cplusplus" data-language="C++" data-allowshrink="True" data-collapse="False"><span class="code-comment">// AppWin.h
+</span><span class="code-keyword">class</span> AppWinClass {
+.
+.
+.
+private:
+
+    <span class="code-keyword">static</span> LRESULT CALLBACK WndProc(HWND hWnd, UINT message, 
+                    WPARAM wParam, LPARAM lParam, DWORD_PTR pThis);
+
+<span class="code-comment">//AppWin.cpp
+</span>LRESULT CALLBACK AppWinClass::WndProc(HWND hWnd, UINT message, 
+                    WPARAM wParam, LPARAM lParam, DWORD_PTR pThis)
+{
+    <span class="code-keyword">switch</span> (message)
+    {
+    <span class="code-keyword">case</span> WM_PAINT:
+    {
+        PAINTSTRUCT ps;
+        HDC hdc = BeginPaint(hWnd, &amp;ps);
+        <span class="code-comment">// TODO: Add any drawing code that uses hdc here...
+</span>        EndPaint(hWnd, &amp;ps);
+    }
+    <span class="code-keyword">break</span>;
+    <span class="code-keyword">case</span> WM_DESTROY:
+        PostQuitMessage(<span class="code-digit">0</span>);
+        <span class="code-keyword">break</span>;
+    default:
+        <span class="code-keyword">return</span> DefWindowProc(hWnd, message, wParam, lParam);
+    }
+    <span class="code-keyword">return</span> <span class="code-digit">0</span>;
+}</pre>
+
+<p>Here, we have declared a fifth parameter that will include our <code>this</code> pointer. Windows will call it with the four standard parameters passed. So we need to interrupt the function call and place on the call stack a 5<sup>th</sup> parameter that will be a pointer to our class object. This is where the <em>thunk</em> comes in.</p>
+
+<p>Again, a <em>thunk</em> is a bit of executable code on the heap. Instead of calling the window message procedure, we will call the <em>thunk</em> as if it were a function. The function variables are pushed onto the stack prior to the thunk call and all the thunk needs to do is add one more variable to the stack and then jump to the original intended function.</p>
+
+<p>A couple of notes. Because of DEP (Data Execution Prevention), we must allocate some heap that is marked executable for this process. Otherwise, DEP will prevent the code from executing and throw an exception. We use <code>HeapCreate</code> with the <code>HEAP_CREATE_ENABLE_EXECUTE</code> bit set. <code>HeapCreate</code> will at a minimum reserve a 4k page of memory and our <em>thunk</em> is very small. Since we don’t want to create a new page for every new <em>thunk</em> instance of every object, we will declare a variable to hold the heap handle so the heap can be reused.</p>
+
+<div class="pre-lang" id="premain754768"><div>C++</div><div class="pre-action-link"><span id="copycode754768" class="copy-code" data-index="754768" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre754768" style="margin-top:0;" class="lang-cplusplus" data-language="C++" data-allowshrink="True" data-collapse="False"><span class="code-comment">// AppWin.h
+</span><span class="code-keyword">class</span> AppWinClass {
+.
+.
+.
+private:
+    <span class="code-keyword">static</span> HANDLE eheapaddr;
+    <span class="code-keyword">static</span> <span class="code-keyword">int</span> objInstances;</pre>
+
+<p>We'll use our class constructor to create the heap.</p>
+
+<div class="pre-lang" id="premain907539"><div>C++</div><div class="pre-action-link"><span id="copycode907539" class="copy-code" data-index="907539" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre907539" style="margin-top:0;" class="lang-cplusplus" data-language="C++" data-allowshrink="True" data-collapse="False"><span class="code-comment">//AppWin.cpp
+</span>HANDLE AppWinClass::eheapaddr = NULL;
+<span class="code-keyword">int</span>    AppWinClass::objInstances = <span class="code-digit">0</span>;
+
+AppWinClass::AppWinClass()
+{
+    objInstances = ++objInstances;
+    <span class="code-keyword">if</span> (!eheapaddr)
+    {
+        <span class="code-keyword">try</span> {
+            eheapaddr = HeapCreate(HEAP_CREATE_ENABLE_EXECUTE | HEAP_GENERATE_EXCEPTIONS, <span class="code-digit">0</span>, <span class="code-digit">0</span>);
+        }
+        <span class="code-keyword">catch</span> (...) {
+            <span class="code-keyword">throw</span>;
+        }
+    }
+    <span class="code-keyword">try</span> {
+        thunk = <span class="code-keyword">new</span>(eheapaddr) winThunk;
+    }
+    <span class="code-keyword">catch</span> (...) {
+        <span class="code-keyword">throw</span>;
+    }
+}</pre>
+
+<p>We initialize the <code>static eheapaddr</code> (executable heap address) and <code>objInstances</code> (our marker to count the number of instances of our object) to <code>0</code>. In the constructor, we first increment <code>objInstances</code>. We do not want to destroy our heap until all other instances of our object are gone. Now, we check if <code>eheapaddr</code> has already been initialized and if not, we give it the value of the handle returned by <code>HeapCreate</code>. We call <code>HeapCreate</code> and specify that we want to enable execution of code on this heap and we want to generate exceptions if this allocation fails. We then wrap this in a <code>try catch</code> statement that will rethrow the exception given by <code>HeapCreate</code> and allow the caller of the object to figure it out.</p>
+
+<p>We’ll also allocate our <em>thunk</em> on the heap. We’ll also want to override the <code>new</code> operator for our <em>thunk</em> class so that it can be allocated onto our heap and we can pass the handle from <code>HeapCreate</code>. We’ll also put this into a <code>try catch</code> statement in case the alloc fails (because we set <code>HEAP_GENERATE_EXCEPTIONS</code> for <code>HeapCreate</code>, <code>HeapAlloc</code> will also generate exceptions).</p>
+
+<p>We will destroy this heap when our object is deleted so we will update the destructor with the following:</p>
+
+<div class="pre-lang" id="premain969983"><div>C++</div><div class="pre-action-link"><span id="copycode969983" class="copy-code" data-index="969983" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre969983" style="margin-top:0;" class="lang-cplusplus" data-language="C++" data-allowshrink="True" data-collapse="False"><span class="code-comment">//AppWin.cpp
+</span>AppWinClass::~AppWinClass() {
+    <span class="code-keyword">if</span> (objInstances == <span class="code-digit">1</span>)
+    {
+        HeapDestroy(eheapaddr);
+        eheapaddr = NULL;
+        objInstances = <span class="code-digit">0</span>;
+    }
+    <span class="code-keyword">else</span>
+    {
+        objInstances = --objInstances;
+        <span class="code-keyword">delete</span> thunk;
+    }
+}</pre>
+
+<p>Simply check if we are the last object instantiation and if so, destroy the heap and reset <code>eheapaddr</code> to <code>NULL</code>. Otherwise decrement <code>objInstances</code>. <strong>Note</strong>: <code>eheapaddr</code> and <code>obInstances</code> do not need to be set to zero as our whole object is about to go away. We do need to call the <code>delete</code> operator on our <code>thunk</code> which ensures it frees itself from our heap.</p>
+
+<p>A note here: <code>InterlockedInstances()</code> could be used to provide a better multi-threaded approach instead of incrementing and decrementing a <code>static</code> counter.</p>
+
+<p>Now we can declare our <code>thunk</code> class. Because x32 and x64 are different in how they handle the stack and function calls, we need to wrap the declaration in <code>#if</code> defined statements. We use <code>_M_IX86</code> for x32 bit apps and <code>_M_AMD64</code> for x64 bit apps.</p>
+
+<p>The idea is we create a structure and place variables in a specific order at the top. When we make a call to this “function”, we are instead calling into the top of the memory of the structure and will begin to execute the code stored in the variables at the top.</p>
+
+<p>We use the <code>#pragma pack(push,#)</code> declaration to align the bytes correctly for execution, otherwise the compiler may pad the variables (and does so anyway with the x64 set).</p>
+
+<p>For x32, we require 7 variables. We then assign them the hexadecimal equivalent of our x86 assembly code. The assembly looks like the following:</p>
+
+<div class="pre-lang" id="premain732701"><div>C++</div><div class="pre-action-link"><span id="copycode732701" class="copy-code" data-index="732701" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre732701" style="margin-top:0;" class="lang-cplusplus" data-language="C++" data-allowshrink="True" data-collapse="False">push dword ptr [esp] ;push <span class="code-keyword">return</span> address 
+mov dword ptr [esp+0x4], pThis ;esp+0x4 is the location of the first element <span class="code-keyword">in</span> the function header
+                               ;<span class="code-keyword">and</span> pThis is the <span class="code-keyword">value</span> of the pointer to our object’s <span class="code-string">"</span><span class="code-string">this"</span>
+jmp WndProc ;where WndProc is the message processing function</pre>
+
+<p>Because we do not know the value of <code>pThis</code> or <code>WndProc</code> before the program runs, we need to collect these at runtime. So we create a function in the structure to initialize these variables and we will pass both the location of the message processing function and <code>pThis</code>.</p>
+
+<p>We also need to flush the instruction cache to ensure our new code is available and the instruction cache will not try to execute old code. If the flush succeeds (returns <code>0</code>), we return <code>true</code> else we return <code>false</code> and let the program know we had a problem.</p>
+
+<p>A few notes on what is going on for our 32-bit code. Following calling conventions, we need to preserve our stack frame for the calling function (remember it is calling a function it thinks it has 4 variables). The calling function return address is at the bottom of the stack. So we deference <code>esp</code> (which is pointing to our return address) and push (<code>push</code> <code>[esp])</code> decrementing <code>esp</code>, adding a new "layer" holding the return address and hence make room for our fifth variable. Now, we move our object pointer value +4 bytes onto the stack (overwriting the original location of the return value) where it will become the first value in our function call (conceptually we pushed the function parameters to the right). In <code>Init m_mov</code> is given the hexadecimal equivalent of <code>mov dword ptr [esp+0x4]</code>. We then assign the value of <code>pThis</code> to <code>m_this</code> to complete the mov instruction. <code>m_jmp</code> gets the hexadecimal equivalent of the <code>jmp</code> opcode. Now we do a little calculation to find the address we need to jump to and assign it to <code>m_relproc</code> (relative position to our procedure).</p>
+
+<p>We also need to override new and delete for our <code>struct</code> to properly allocate the object on our executable heap.</p>
+
+<p>Also note that Intel uses "little endian" format so the instruction bytes must be reversed (high order byte is first) [applies to x64 as well].</p>
+
+<div class="pre-lang" id="premain518141"><div>C++</div><div class="pre-action-link"><span id="copycode518141" class="copy-code" data-index="518141" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre518141" style="margin-top:0;" class="lang-cplusplus" data-language="C++" data-allowshrink="True" data-collapse="False"><span class="code-comment">// AppWin.h
+</span><span class="code-preprocessor">#if defined(_M_IX86)
+</span><span class="code-preprocessor">#pragma pack(push,1)
+</span><span class="code-keyword">struct</span> winThunk
+{
+    <span class="code-keyword">unsigned</span> <span class="code-keyword">short</span> m_push1;&nbsp;&nbsp; &nbsp;<span class="code-comment">//push dword ptr [esp] ;push return address
+</span>&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">short</span> m_push2;
+&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">short</span> m_mov1;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//mov dword ptr [esp+0x4], pThis ;set our new parameter by replacing old return address
+</span>&nbsp;&nbsp; &nbsp;<span class="code-keyword">unsigned</span> <span class="code-keyword">char</span>&nbsp; m_mov2;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//(esp+0x4 is first parameter)
+</span>&nbsp;&nbsp; &nbsp;<span class="code-keyword">unsigned</span> <span class="code-keyword">long</span>&nbsp; m_this;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//ptr to our object
+</span>&nbsp;&nbsp; &nbsp;<span class="code-keyword">unsigned</span> <span class="code-keyword">char</span>&nbsp; m_jmp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//jmp WndProc
+</span>&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">long</span>&nbsp; m_relproc;&nbsp; <span class="code-comment">//relative jmp
+</span>&nbsp;&nbsp; &nbsp;<span class="code-keyword">static</span> HANDLE&nbsp; eheapaddr;&nbsp; <span class="code-comment">//heap address this thunk will be initialized to
+</span>&nbsp;&nbsp; &nbsp;<span class="code-keyword">bool</span> Init(<span class="code-keyword">void</span>* pThis, DWORD_PTR proc)
+&nbsp;&nbsp; &nbsp;{
+&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;m_push1 = <span class="code-digit">0x34ff</span>; <span class="code-comment">//ff 34 24 push DWORD PTR [esp]
+</span>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;m_push2 = <span class="code-digit">0xc724</span>;
+&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;m_mov1&nbsp; = <span class="code-digit">0x2444</span>; <span class="code-comment">// c7 44 24 04 mov dword ptr [esp+0x4],
+</span>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;m_mov2&nbsp; = <span class="code-digit">0x04</span>;
+&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;m_this&nbsp; = PtrToUlong(pThis);
+&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;m_jmp&nbsp;&nbsp; = <span class="code-digit">0xe9</span>;&nbsp; <span class="code-comment">//jmp
+</span>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;<span class="code-comment">//calculate relative address of proc to jump to
+</span>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;m_relproc = <span class="code-keyword">unsigned</span> <span class="code-keyword">long</span>((INT_PTR)proc - ((INT_PTR)<span class="code-keyword">this</span> + <span class="code-keyword">sizeof</span>(winThunk)));
+&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;<span class="code-comment">// write block from data cache and flush from instruction cache
+</span>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;<span class="code-keyword">if</span> (FlushInstructionCache(GetCurrentProcess(), <span class="code-keyword">this</span>, <span class="code-keyword">sizeof</span>(winThunk)))
+&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;{ <span class="code-comment">//succeeded
+</span>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;<span class="code-keyword">return</span> <span class="code-keyword">true</span>;
+&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;}
+&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;<span class="code-keyword">else</span>
+&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;{<span class="code-comment">//error
+</span>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;<span class="code-keyword">return</span> <span class="code-keyword">false</span>;
+&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;}
+&nbsp;&nbsp; &nbsp;}
+    <span class="code-comment">//some thunks will dynamically allocate the memory for the code
+</span>    WNDPROC GetThunkAddress()
+    {
+        <span class="code-keyword">return</span> (WNDPROC)<span class="code-keyword">this</span>;
+    }
+    <span class="code-keyword">void</span>* <span class="code-keyword">operator</span> <span class="code-keyword">new</span>(<span class="code-sdkkeyword">size_t</span>, HANDLE heapaddr)
+    {
+        eheapaddr = heapaddr; <span class="code-comment">//since we can't pass a value with delete operator, we need to store
+</span>                              <span class="code-comment">//our heap address so we can use it later when we need to free this thunk
+</span>        <span class="code-keyword">return</span> HeapAlloc(heapaddr, <span class="code-digit">0</span>, <span class="code-keyword">sizeof</span>(winThunk));
+    }
+    <span class="code-keyword">void</span> <span class="code-keyword">operator</span> <span class="code-keyword">delete</span>(<span class="code-keyword">void</span>* pThunk)
+    {
+        HeapFree(eheapaddr, <span class="code-digit">0</span>, pThunk);
+    }
+};
+<span class="code-preprocessor">#pragma pack(pop)</span></pre>
+
+<p>The x64 version follows the same principles but we need to account for some differences in how x64 handles the stack and to compensate for some alignment issues. The Windows x64 ABI uses the following paradigm for pushing variables for function calls (note it doesn't do <code>push</code> or <code>pop</code> - it is similar to a fastcall). The first parameter is moved to <code>rcx</code>. The second parameter is moved to <code>rdx</code>. The third parameter is moved to <code>r8</code>. The fourth parameter is moved to <code>r9</code>. The following parameters are pushed to the stack but there is a trick. The ABI reserves space on the stack for storage of these 4 parameters (referred to as shadow space). Hence there are four 8 byte spaces reserved at the top of the stack. Also at the top of the stack is the return address. So the fifth parameter is placed on the stack at position <code>rsp+28</code>.</p>
+
+<div class="pre-lang" id="premain473730"><div></div><div class="pre-action-link"><span id="copycode473730" class="copy-code" data-index="473730" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre473730" style="margin-top:0;" data-allowshrink="True" data-collapse="False">--- Bottom of stack ---    RSP + size     (higher addresses)
+arg N
+arg N - <span class="code-digit">1</span>
+arg N - <span class="code-digit">2</span>
+...
+arg <span class="code-digit">6</span>
+arg <span class="code-digit">5</span>                      [rsp+28h]
+(shadow space <span class="code-keyword">for</span> arg <span class="code-digit">4</span>)   [rsp+20h]
+(shadow space <span class="code-keyword">for</span> arg <span class="code-digit">3</span>)   [rsp+18h]
+(shadow space <span class="code-keyword">for</span> arg <span class="code-digit">2</span>)   [rsp+10h]
+(shadow space <span class="code-keyword">for</span> arg <span class="code-digit">1</span>)   [rsp+8h]
+(<span class="code-keyword">return</span> address)           [rsp]
+---- Top of stack -----    RSP            (lower addresses)</pre>
+
+<p>For non-static function calls, it does the following for the first 5 parameters. It pushes <code>this</code> to <code>rcx</code>, then to <code>edx</code> (1<sup>st</sup> param), then to <code>r8</code> (2<sup>nd</sup> param), then to <code>r9</code> (3<sup>rd</sup> param), then to <code>rsp+0x28</code> (4<sup>th</sup> param), then <code>rsp+0x30</code> (5<sup>th</sup> param). For non-static 1<sup>st</sup> parameter to <code>rcx</code>, then to <code>rdx</code> (2<sup>nd</sup> param), then to <code>r8</code> (3<sup>rd</sup> param), then to <code>r9</code> (4<sup>th</sup> param), then to <code>rsp+0x28</code> (5<sup>th</sup> parameter). So we need to place our value at <code>rsp+0x28</code>.</p>
+
+<p>We encounter a problem in that one of the instruction sets (<code>mov [esp+28], rax</code>) is a 5 byte instruction and the compiler tries to align everything on a 1,2,4,8,16 byte boundary. So we need to do some manual alignment. This requires adding a no operation (<code>nop</code>) [90] command. Otherwise, the same principles are applied. Note because the addresses for <code>pThis</code> and <code>proc</code> occupy 64 bit variables, we need to use the <code>movabs</code> operand which makes use of <code>rax</code>.</p>
+
+<div class="pre-lang" id="premain178165"><div>C++</div><div class="pre-action-link"><span id="copycode178165" class="copy-code" data-index="178165" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre178165" style="margin-top:0;" class="lang-cplusplus" data-language="C++" data-allowshrink="True" data-collapse="False"><span class="code-preprocessor">#elif defined(_M_AMD64)
+</span><span class="code-preprocessor">#pragma pack(push,2)
+</span><span class="code-keyword">struct</span> winThunk
+{
+&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">short</span>&nbsp;&nbsp;&nbsp;&nbsp; RaxMov;&nbsp; <span class="code-comment">//movabs rax, pThis
+</span>&nbsp;&nbsp; &nbsp;<span class="code-keyword">unsigned</span> <span class="code-keyword">long</span> <span class="code-keyword">long</span> RaxImm;
+&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">long</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; RspMov;&nbsp; <span class="code-comment">//mov [rsp+28], rax
+</span>&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">short</span>&nbsp;&nbsp;&nbsp;&nbsp; RspMov1;
+&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">short</span>&nbsp;&nbsp;&nbsp;&nbsp; Rax2Mov; <span class="code-comment">//movabs rax, proc
+</span>&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">long</span> <span class="code-keyword">long</span> ProcImm;
+&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">short</span>&nbsp;&nbsp;&nbsp;&nbsp; RaxJmp;&nbsp; <span class="code-comment">//jmp rax
+</span>&nbsp;&nbsp; &nbsp;<span class="code-keyword">static</span> HANDLE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; eheapaddr; <span class="code-comment">//heap address this thunk will be initialized too
+</span>&nbsp;&nbsp; &nbsp;<span class="code-keyword">bool</span> Init(<span class="code-keyword">void</span> *pThis, DWORD_PTR proc)
+&nbsp;&nbsp; &nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; RaxMov&nbsp; = <span class="code-digit">0xb848</span>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//movabs rax (48 B8), pThis
+</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; RaxImm&nbsp; = (<span class="code-keyword">unsigned</span> <span class="code-keyword">long</span> <span class="code-keyword">long</span>)pThis; <span class="code-comment">//
+</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; RspMov&nbsp; = <span class="code-digit">0x24448948</span>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//mov qword ptr [rsp+28h], rax (48 89 44 24 28)
+</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; RspMov1 = <span class="code-digit">0x9028</span>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//to properly byte align the instruction we add a nop (no operation) (90)
+</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rax2Mov = <span class="code-digit">0xb848</span>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//movabs rax (48 B8), proc
+</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ProcImm = (<span class="code-keyword">unsigned</span> <span class="code-keyword">long</span> <span class="code-keyword">long</span>)proc;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; RaxJmp = <span class="code-digit">0xe0ff</span>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//jmp rax (FF EO)
+</span>        <span class="code-keyword">if</span> (FlushInstructionCache(GetCurrentProcess(), <span class="code-keyword">this</span>, <span class="code-keyword">sizeof</span>(winThunk)))
+        { <span class="code-comment">//error
+</span>            <span class="code-keyword">return</span> FALSE;
+        }
+        <span class="code-keyword">else</span>
+        {<span class="code-comment">//succeeded
+</span>            <span class="code-keyword">return</span> TRUE;
+        }
+    }
+    <span class="code-comment">//some thunks will dynamically allocate the memory for the code
+</span>    WNDPROC GetThunkAddress()
+    {
+        <span class="code-keyword">return</span> (WNDPROC)<span class="code-keyword">this</span>;
+    }
+    <span class="code-keyword">void</span>* <span class="code-keyword">operator</span> <span class="code-keyword">new</span>(<span class="code-sdkkeyword">size_t</span>, HANDLE heapaddr)
+    {
+        eheapaddr = heapaddr; <span class="code-comment">//since we can't pass a value with delete operator we need to store
+</span>                              <span class="code-comment">//our heap address so we can use it later when we need to free this thunk
+</span>        <span class="code-keyword">return</span> HeapAlloc(heapaddr, <span class="code-digit">0</span>, <span class="code-keyword">sizeof</span>(winThunk));
+    }
+    <span class="code-keyword">void</span> <span class="code-keyword">operator</span> <span class="code-keyword">delete</span>(<span class="code-keyword">void</span>* pThunk)
+    {
+        HeapFree(eheapaddr, <span class="code-digit">0</span>, pThunk);
+    }
+};
+<span class="code-preprocessor">#pragma pack(pop)
+</span><span class="code-preprocessor">#endif</span></pre>
+
+<p>We now have our message handler and our <code>thunk</code>. We can now assign the value to <code>lpfnWndProc</code>.</p>
+
+<p><strong>Caution</strong> - We use two different calling parameters, one for 32-bit and one for 64-bit. In our 32-bit code, our pointer is the first parameter. In our 64-bit code, it is the fifth parameter. We need to account for this by wrapping our code with some compiler instructions.</p>
+
+<h5>AppWin.h</h5>
+
+<div class="pre-lang" id="premain65388"><div>C++</div><div class="pre-action-link"><span id="copycode65388" class="copy-code" data-index="65388" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre65388" style="margin-top:0;" class="lang-cplusplus" data-language="C++" data-allowshrink="True" data-collapse="False"><span class="code-preprocessor">#if defined(_M_IX86)
+</span>    <span class="code-keyword">static</span> LRESULT CALLBACK WndProc(DWORD_PTR, HWND, UINT, WPARAM, LPARAM);
+<span class="code-preprocessor">#elif defined(_M_AMD64)
+</span>    <span class="code-keyword">static</span> LRESULT CALLBACK WndProc(HWND, UINT, WPARAM, LPARAM, DWORD_PTR);
+<span class="code-preprocessor">#endif</span></pre>
+
+<h5>AppWin.cpp</h5>
+
+<div class="pre-lang" id="premain424080"><div></div><div class="pre-action-link"><span id="copycode424080" class="copy-code" data-index="424080" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre424080" style="margin-top:0;" data-allowshrink="True" data-collapse="False"><span class="code-preprocessor">#if defined(_M_IX86)
+</span>LRESULT CALLBACK AppWinClass::WndProc(DWORD_PTR This, HWND hWnd, 
+                                      UINT message, WPARAM wParam, LPARAM lParam)
+<span class="code-preprocessor">#elif defined(_M_AMD64)
+</span>LRESULT CALLBACK AppWinClass::WndProc(HWND hWnd, UINT message, 
+                                      WPARAM wParam, LPARAM lParam, DWORD_PTR This)
+<span class="code-preprocessor">#endif</span></pre>
+
+<p>But <code>lpfnWndProc</code> will refer to our <code>thunk</code> and not our message processor function. So we initialize our <code>thunk</code> with the proper values.</p>
+
+<div class="pre-lang" id="premain726883"><div>C++</div><div class="pre-action-link"><span id="copycode726883" class="copy-code" data-index="726883" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre726883" style="margin-top:0;" class="lang-cplusplus" data-language="C++" data-allowshrink="True" data-collapse="False"><span class="code-comment">//AppWin.cpp
+</span><span class="code-keyword">int</span> AppWinClass::Create(HINSTANCE hInstance, <span class="code-keyword">int</span> nCmdShow, AppWinStruct* varStruct)
+{
+    thunk-<span class="code-keyword">&gt;</span>Init(<span class="code-keyword">this</span>, (DWORD_PTR)WndProc); <span class="code-comment">//init our thunk</span></pre>
+
+<p>Some <em>thunks</em> may dynamically allocate their memory so we use the <code>GetThunkAddress </code>function which simply returns the <em>thunk</em>'s sure <code>this</code> pointer. We cast the call with <code>WNDPROC</code> as that is what our windows class is expecting.</p>
+
+<p>Now we register our <code>WNDCLASSEX</code> structure. We’ll declare a <code>public</code> variable classatom to hold the return of <code>RegisterClassEx</code> for future use if wanted. And we call <code>RegisterClassEx</code>.</p>
+
+<p>Now we call <code>CreateWindowEx</code> pass along the variables. If the <code>WS_VISIBLE</code> bit was set, then we do not need to call <code>ShowWindow</code> so we check for that. We do an <code>UpdateWindow</code> and then enter our message loop. And we are done.</p>
+
+<p>*One additional note. I use <code>DWORD_PTR This</code> in my <code>WndProc</code> declaration. This is in my opinion a better aid to help demonstrate the principle. However, to avoid a useless conversion, declare it as <code>AppWinClass This</code>.</p>
+
+<h5>AppWin.h</h5>
+
+<div class="pre-lang" id="premain527257"><div>C++</div><div class="pre-action-link"><span id="copycode527257" class="copy-code" data-index="527257" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre527257" style="margin-top:0;" class="lang-cplusplus" data-language="C++" data-allowshrink="True" data-collapse="False"><span class="code-comment">// AppWin.h : header file for the AppWinClass
+</span><span class="code-comment">//
+</span>
+<span class="code-preprocessor">#pragma once
+</span>
+<span class="code-keyword">#include</span><span class="code-preprocessor"> <span class="code-string">"</span><span class="code-string">resource.h"</span>
+</span>
+<span class="code-preprocessor">#if defined(_M_IX86)
+</span><span class="code-preprocessor">#pragma pack(push,1)
+</span><span class="code-keyword">struct</span> winThunk
+{
+    <span class="code-keyword">unsigned</span> <span class="code-keyword">short</span> m_push1;&nbsp;&nbsp; &nbsp;<span class="code-comment">//push dword ptr [esp] ;push return address
+</span>&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">short</span> m_push2;
+&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">short</span> m_mov1;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//mov dword ptr [esp+0x4], pThis ;set our new parameter by replacing old return address
+</span>&nbsp;&nbsp; &nbsp;<span class="code-keyword">unsigned</span> <span class="code-keyword">char</span>&nbsp; m_mov2;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//(esp+0x4 is first parameter)
+</span>&nbsp;&nbsp; &nbsp;<span class="code-keyword">unsigned</span> <span class="code-keyword">long</span>&nbsp; m_this;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//ptr to our object
+</span>&nbsp;&nbsp; &nbsp;<span class="code-keyword">unsigned</span> <span class="code-keyword">char</span>&nbsp; m_jmp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//jmp WndProc
+</span>&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">long</span>&nbsp; m_relproc;&nbsp; <span class="code-comment">//relative jmp
+</span>&nbsp;&nbsp; &nbsp;<span class="code-keyword">static</span> HANDLE&nbsp; eheapaddr;&nbsp; <span class="code-comment">//heap address this thunk will be initialized to
+</span>&nbsp;&nbsp; &nbsp;<span class="code-keyword">bool</span> Init(<span class="code-keyword">void</span>* pThis, DWORD_PTR proc)
+&nbsp;&nbsp; &nbsp;{
+&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;m_push1 = <span class="code-digit">0x34ff</span>; <span class="code-comment">//ff 34 24 push DWORD PTR [esp]
+</span>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;m_push2 = <span class="code-digit">0xc724</span>;
+&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;m_mov1&nbsp; = <span class="code-digit">0x2444</span>; <span class="code-comment">// c7 44 24 04 mov dword ptr [esp+0x4],
+</span>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;m_mov2&nbsp; = <span class="code-digit">0x04</span>;
+&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;m_this&nbsp; = PtrToUlong(pThis);
+&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;m_jmp&nbsp;&nbsp; = <span class="code-digit">0xe9</span>;&nbsp; <span class="code-comment">//jmp
+</span>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;<span class="code-comment">//calculate relative address of proc to jump to
+</span>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;m_relproc = <span class="code-keyword">unsigned</span> <span class="code-keyword">long</span>((INT_PTR)proc - ((INT_PTR)<span class="code-keyword">this</span> + <span class="code-keyword">sizeof</span>(winThunk)));
+&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;<span class="code-comment">// write block from data cache and flush from instruction cache
+</span>        <span class="code-keyword">if</span> (FlushInstructionCache(GetCurrentProcess(), <span class="code-keyword">this</span>, <span class="code-keyword">sizeof</span>(winThunk)))
+        { <span class="code-comment">//succeeded
+</span>            <span class="code-keyword">return</span> TRUE; 
+        }
+        <span class="code-keyword">else</span> { <span class="code-comment">//error
+</span>             <span class="code-keyword">return</span> FALSE;
+        }
+     }
+     <span class="code-comment">//some thunks will dynamically allocate the memory for the code
+</span>     WNDPROC GetThunkAddress() 
+     { 
+        <span class="code-keyword">return</span> (WNDPROC)<span class="code-keyword">this</span>;
+     }
+     <span class="code-keyword">void</span>* <span class="code-keyword">operator</span> <span class="code-keyword">new</span>(<span class="code-sdkkeyword">size_t</span>, HANDLE heapaddr)
+     {
+        eheapaddr = heapaddr;
+        <span class="code-comment">//since we can't pass a value with delete operator we need to store
+</span>        <span class="code-comment">//our heap address so we can use it later when we need to free this thunk
+</span>        <span class="code-keyword">return</span> HeapAlloc(heapaddr, <span class="code-digit">0</span>, <span class="code-keyword">sizeof</span>(winThunk));
+      }
+      <span class="code-keyword">void</span> <span class="code-keyword">operator</span> <span class="code-keyword">delete</span>(<span class="code-keyword">void</span>* pThunk)
+      {
+        HeapFree(eheapaddr, <span class="code-digit">0</span>, pThunk);
+      }
+ };
+<span class="code-preprocessor">#pragma pack(pop)
+</span><span class="code-preprocessor">#elif defined(_M_AMD64)
+</span><span class="code-preprocessor">#pragma pack(push,2)
+</span><span class="code-keyword">struct</span> winThunk
+{
+    <span class="code-keyword">unsigned</span> <span class="code-keyword">short</span>&nbsp;&nbsp;&nbsp;&nbsp; RaxMov;&nbsp; <span class="code-comment">//movabs rax, pThis
+</span>&nbsp;&nbsp; &nbsp;<span class="code-keyword">unsigned</span> <span class="code-keyword">long</span> <span class="code-keyword">long</span> RaxImm;
+&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">long</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; RspMov;&nbsp; <span class="code-comment">//mov [rsp+28], rax
+</span>&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">short</span>&nbsp;&nbsp;&nbsp;&nbsp; RspMov1;
+&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">short</span>&nbsp;&nbsp;&nbsp;&nbsp; Rax2Mov; <span class="code-comment">//movabs rax, proc
+</span>&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">long</span> <span class="code-keyword">long</span> ProcImm;
+&nbsp;&nbsp;&nbsp; <span class="code-keyword">unsigned</span> <span class="code-keyword">short</span>&nbsp;&nbsp;&nbsp;&nbsp; RaxJmp;&nbsp; <span class="code-comment">//jmp rax
+</span>&nbsp;&nbsp; &nbsp;<span class="code-keyword">static</span> HANDLE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; eheapaddr; <span class="code-comment">//heap address this thunk will be initialized too
+</span>&nbsp;&nbsp; &nbsp;<span class="code-keyword">bool</span> Init(<span class="code-keyword">void</span> *pThis, DWORD_PTR proc)
+&nbsp;&nbsp; &nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; RaxMov&nbsp; = <span class="code-digit">0xb848</span>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//movabs rax (48 B8), pThis
+</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; RaxImm&nbsp; = (<span class="code-keyword">unsigned</span> <span class="code-keyword">long</span> <span class="code-keyword">long</span>)pThis; <span class="code-comment">//
+</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; RspMov&nbsp; = <span class="code-digit">0x24448948</span>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//mov qword ptr [rsp+28h], rax (48 89 44 24 28)
+</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; RspMov1 = <span class="code-digit">0x9028</span>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//to properly byte align the instruction we add a nop (no operation) (90)
+</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rax2Mov = <span class="code-digit">0xb848</span>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//movabs rax (48 B8), proc
+</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ProcImm = (<span class="code-keyword">unsigned</span> <span class="code-keyword">long</span> <span class="code-keyword">long</span>)proc;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; RaxJmp = <span class="code-digit">0xe0ff</span>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">//jmp rax (FF EO)
+</span>            <span class="code-keyword">if</span> (FlushInstructionCache(GetCurrentProcess(), <span class="code-keyword">this</span>, <span class="code-keyword">sizeof</span>(winThunk)))
+            { <span class="code-comment">//error
+</span>               <span class="code-keyword">return</span> FALSE;
+            }
+            <span class="code-keyword">else</span>
+            {<span class="code-comment">//succeeded
+</span>               <span class="code-keyword">return</span> TRUE;
+        }
+    }
+    <span class="code-comment">//some thunks will dynamically allocate the memory for the code
+</span>    WNDPROC GetThunkAddress()
+    {
+        <span class="code-keyword">return</span> (WNDPROC)<span class="code-keyword">this</span>;
+    }
+    <span class="code-keyword">void</span>* <span class="code-keyword">operator</span> <span class="code-keyword">new</span>(<span class="code-sdkkeyword">size_t</span>, HANDLE heapaddr)
+    {
+        <span class="code-keyword">return</span> HeapAlloc(heapaddr, <span class="code-digit">0</span>, <span class="code-keyword">sizeof</span>(winThunk));
+    }
+    <span class="code-keyword">void</span> <span class="code-keyword">operator</span> <span class="code-keyword">delete</span>(<span class="code-keyword">void</span>* pThunk, HANDLE heapaddr)
+    {
+        HeapFree(heapaddr, <span class="code-digit">0</span>, pThunk);
+    }
+};
+<span class="code-preprocessor">#pragma pack(pop)
+</span><span class="code-preprocessor">#endif
+</span>
+<span class="code-keyword">struct</span> AppWinStruct {
+    <span class="code-comment">//structure to hold variables used to instantiate the window
+</span>    LPCTSTR lpszClassName = L<span class="code-string">"</span><span class="code-string">Window"</span>;
+    LPCTSTR lpClassName   = L<span class="code-string">"</span><span class="code-string">Window"</span>;
+    LPCTSTR lpWindowName  = L<span class="code-string">"</span><span class="code-string">Window"</span>;
+    DWORD     dwExStyle       = WS_EX_OVERLAPPEDWINDOW;
+    DWORD    dwStyle       = WS_OVERLAPPEDWINDOW | WS_VISIBLE;
+    UINT     style           = CS_HREDRAW | CS_VREDRAW;
+    <span class="code-keyword">int</span>     cbClsExtra       = <span class="code-digit">0</span>;
+    <span class="code-keyword">int</span>     cbWndExtra       = <span class="code-digit">0</span>;
+    HICON     hIcon           = LoadIcon(<span class="code-keyword">nullptr</span>, IDI_APPLICATION);
+    HCURSOR hCursor       = LoadCursor(<span class="code-keyword">nullptr</span>, IDC_ARROW);
+    HBRUSH     hbrBackground = (HBRUSH)(COLOR_WINDOW + <span class="code-digit">1</span>);
+    LPCTSTR lpszMenuName  = <span class="code-keyword">nullptr</span>;
+    HICON     hIconSm       = NULL;
+    <span class="code-keyword">int</span>     xpos           = CW_USEDEFAULT;
+    <span class="code-keyword">int</span>     ypos           = CW_USEDEFAULT;
+    <span class="code-keyword">int</span>     nWidth           = CW_USEDEFAULT;
+    <span class="code-keyword">int</span>     nHeight       = CW_USEDEFAULT;
+    HWND     hWndParent       = NULL;
+    HMENU     hMenu           = NULL;
+    LPVOID     lpParam       = NULL;
+};
+
+<span class="code-keyword">class</span> AppWinClass {
+public:
+    
+    ATOM classatom = NULL;
+
+    AppWinClass(); <span class="code-comment">//constructor
+</span>    ~AppWinClass(); <span class="code-comment">//descructor
+</span>
+    <span class="code-keyword">int</span> Create(HINSTANCE, <span class="code-keyword">int</span>, AppWinStruct*);
+    <span class="code-keyword">int</span> GetMsg(HINSTANCE);
+
+private:
+    <span class="code-keyword">static</span> HANDLE eheapaddr;
+    <span class="code-keyword">static</span> <span class="code-keyword">int</span> objInstances;
+    winThunk* thunk;
+<span class="code-preprocessor">#if defined(_M_IX86)
+</span>    <span class="code-keyword">static</span> LRESULT CALLBACK WndProc(DWORD_PTR, HWND, UINT, WPARAM, LPARAM);
+<span class="code-preprocessor">#elif defined(_M_AMD64)
+</span>    <span class="code-keyword">static</span> LRESULT CALLBACK WndProc(HWND, UINT, WPARAM, LPARAM, DWORD_PTR);
+<span class="code-preprocessor">#endif
+</span>};</pre>
+
+<h5>AppWin.cpp</h5>
+
+<div class="pre-lang" id="premain19766"><div>C++</div><div class="pre-action-link"><span id="copycode19766" class="copy-code" data-index="19766" style="visibility:hidden"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 460 460" style="width: 16px;height:16px;" xml:space="preserve"><g><path d="M425.934,0H171.662c-18.122,0-32.864,14.743-32.864,32.864v77.134h30V32.864c0-1.579,1.285-2.864,2.864-2.864h254.272     c1.579,0,2.864,1.285,2.864,2.864v254.272c0,1.58-1.285,2.865-2.864,2.865h-74.729v30h74.729 c18.121,0,32.864-14.743,32.864-32.865V32.864C458.797,14.743,444.055,0,425.934,0z"></path><path d="M288.339,139.998H34.068c-18.122,0-32.865,14.743-32.865,32.865v254.272C1.204,445.257,15.946,460,34.068,460h254.272 c18.122,0,32.865-14.743,32.865-32.864V172.863C321.206,154.741,306.461,139.998,288.339,139.998z M288.341,430H34.068    c-1.58,0-2.865-1.285-2.865-2.864V172.863c0-1.58,1.285-2.865,2.865-2.865h254.272c1.58,0,2.865,1.285,2.865,2.865v254.273h0.001 C291.206,428.715,289.92,430,288.341,430z"></path></g></svg></span></div></div>
+<pre id="pre19766" style="margin-top:0;" class="lang-cplusplus" data-language="C++" data-allowshrink="True" data-collapse="False"><span class="code-comment">// AppWin.cpp : implementation of AppWinClass
+</span><span class="code-comment">//
+</span>
+<span class="code-keyword">#include</span><span class="code-preprocessor"> <span class="code-string">"</span><span class="code-string">stdafx.h"</span>
+</span><span class="code-keyword">#include</span><span class="code-preprocessor"> <span class="code-string">"</span><span class="code-string">AppWin.h"</span>
+</span>
+HANDLE AppWinClass::eheapaddr = NULL;
+<span class="code-keyword">int</span>    AppWinClass::objInstances = <span class="code-digit">0</span>;
+
+AppWinClass::AppWinClass()
+{
+    objInstances = ++objInstances;
+    <span class="code-keyword">if</span> (!eheapaddr)
+    {        
+        <span class="code-keyword">try</span> {
+            eheapaddr = HeapCreate(HEAP_CREATE_ENABLE_EXECUTE | HEAP_GENERATE_EXCEPTIONS, <span class="code-digit">0</span>, <span class="code-digit">0</span>);
+        }
+        <span class="code-keyword">catch</span> (...) {
+            <span class="code-keyword">throw</span>;
+        }
+    }
+    <span class="code-keyword">try</span> {
+        thunk = <span class="code-keyword">new</span>(eheapaddr) winThunk;
+    }
+    <span class="code-keyword">catch</span> (...) {
+        <span class="code-keyword">throw</span>;
+    }
+}
+
+AppWinClass::~AppWinClass() {
+    <span class="code-keyword">if</span> (objInstances == <span class="code-digit">1</span>)
+    {
+        HeapDestroy(eheapaddr);
+        eheapaddr = NULL;
+        objInstances = <span class="code-digit">0</span>;
+    }
+    <span class="code-keyword">else</span>
+    {
+        objInstances = --objInstances;
+    }
+}
+
+<span class="code-keyword">int</span> AppWinClass::Create(HINSTANCE hInstance, <span class="code-keyword">int</span> nCmdShow, AppWinStruct* varStruct)
+{
+    HWND hWnd = NULL;
+    DWORD showwin = NULL;
+    thunk-<span class="code-keyword">&gt;</span>Init(<span class="code-keyword">this</span>, (DWORD_PTR)WndProc); <span class="code-comment">//init our thunk
+</span>    WNDPROC pProc = thunk-<span class="code-keyword">&gt;</span>GetThunkAddress(); <span class="code-comment">//get our thunk's address 
+</span>                                                 <span class="code-comment">//and assign it pProc (pointer to process)
+</span>    WNDCLASSEX wcex; <span class="code-comment">//initialize our WNDCLASSEX
+</span>    wcex.cbSize      = <span class="code-keyword">sizeof</span>(WNDCLASSEX);
+    wcex.hInstance      = hInstance;
+    wcex.lpfnWndProc = pProc; <span class="code-comment">//our thunk
+</span>    <span class="code-keyword">if</span> (!varStruct) <span class="code-comment">//default values
+</span>    {
+        varStruct = <span class="code-keyword">new</span> AppWinStruct;
+        wcex.style            = CS_HREDRAW | CS_VREDRAW;
+        wcex.cbClsExtra    = <span class="code-digit">0</span>;
+        wcex.cbWndExtra    = <span class="code-digit">0</span>;
+        wcex.hIcon            = LoadIcon(<span class="code-keyword">nullptr</span>, IDI_APPLICATION);
+        wcex.hCursor        = LoadCursor(<span class="code-keyword">nullptr</span>, IDC_ARROW);
+        wcex.hbrBackground = (HBRUSH)(COLOR_WINDOW + <span class="code-digit">1</span>);
+        wcex.lpszMenuName  = <span class="code-keyword">nullptr</span>;
+        wcex.lpszClassName = L<span class="code-string">"</span><span class="code-string">Window"</span>;
+        wcex.hIconSm        = NULL;
+        <span class="code-comment">//register wcex
+</span>        classatom = RegisterClassEx(&amp;wcex);
+        <span class="code-comment">//create our window
+</span>        hWnd = CreateWindowEx(WS_EX_OVERLAPPEDWINDOW, L<span class="code-string">"</span><span class="code-string">Window"</span>, 
+               L<span class="code-string">"</span><span class="code-string">Window"</span>, WS_OVERLAPPEDWINDOW | WS_VISIBLE,
+               CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT, 
+               <span class="code-keyword">nullptr</span>, <span class="code-keyword">nullptr</span>, hInstance, <span class="code-keyword">nullptr</span>);
+        showwin = WS_VISIBLE; <span class="code-comment">//we set WS_VISIBLE so we do not need to call ShowWindow
+</span>    }
+    <span class="code-keyword">else</span>
+    { <span class="code-comment">//user defined
+</span>        wcex.style            = varStruct-<span class="code-keyword">&gt;</span>style;
+        wcex.cbClsExtra    = varStruct-<span class="code-keyword">&gt;</span>cbClsExtra;
+        wcex.cbWndExtra    = varStruct-<span class="code-keyword">&gt;</span>cbWndExtra;
+        wcex.hIcon            = varStruct-<span class="code-keyword">&gt;</span>hIcon;
+        wcex.hCursor        = varStruct-<span class="code-keyword">&gt;</span>hCursor;
+        wcex.hbrBackground = varStruct-<span class="code-keyword">&gt;</span>hbrBackground;
+        wcex.lpszMenuName  = varStruct-<span class="code-keyword">&gt;</span>lpszMenuName;
+        wcex.lpszClassName = varStruct-<span class="code-keyword">&gt;</span>lpszClassName;
+        wcex.hIconSm        = varStruct-<span class="code-keyword">&gt;</span>hIconSm;
+        <span class="code-comment">//register wcex
+</span>        classatom = RegisterClassEx(&amp;wcex);
+        <span class="code-comment">//create our window
+</span>        hWnd = CreateWindowEx(varStruct-<span class="code-keyword">&gt;</span>dwExStyle, varStruct-<span class="code-keyword">&gt;</span>lpClassName, 
+               varStruct-<span class="code-keyword">&gt;</span>lpWindowName, varStruct-<span class="code-keyword">&gt;</span>dwStyle,
+               varStruct-<span class="code-keyword">&gt;</span>xpos, varStruct-<span class="code-keyword">&gt;</span>ypos, varStruct-<span class="code-keyword">&gt;</span>nWidth,  
+               varStruct-<span class="code-keyword">&gt;</span>nHeight, varStruct-<span class="code-keyword">&gt;</span>hWndParent, varStruct-<span class="code-keyword">&gt;</span>hMenu,
+               hInstance, varStruct-<span class="code-keyword">&gt;</span>lpParam);
+        showwin = (varStruct-<span class="code-keyword">&gt;</span>dwStyle &amp; (WS_VISIBLE)); <span class="code-comment">//check if the WS_VISIBLE bit was set
+</span>    }
+    <span class="code-keyword">if</span> (!hWnd)
+    {
+        <span class="code-keyword">return</span> FALSE;
+    }
+    <span class="code-comment">//check if the WS_VISIBLE style bit was set and if so we don't need to call ShowWindow
+</span>    <span class="code-keyword">if</span> (showwin != WS_VISIBLE)
+    {
+        ShowWindow(hWnd, nCmdShow);
+    }
+    UpdateWindow(hWnd);
+    <span class="code-keyword">return</span> <span class="code-digit">0</span>;
+
+}
+<span class="code-preprocessor">#if defined(_M_IX86)
+</span>LRESULT CALLBACK AppWinClass::WndProc
+(DWORD_PTR This, HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
+<span class="code-preprocessor">#elif defined(_M_AMD64)
+</span>LRESULT CALLBACK AppWinClass::WndProc
+(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam, DWORD_PTR This)
+<span class="code-preprocessor">#endif
+</span>{
+    AppWinClass* pThis = (AppWinClass*)This;
+    <span class="code-keyword">switch</span> (message)
+    {
+    <span class="code-keyword">case</span> WM_PAINT:
+    {
+        PAINTSTRUCT ps;
+        HDC hdc = BeginPaint(hWnd, &amp;ps);
+        <span class="code-comment">// TODO: Add any drawing code that uses hdc here...
+</span>        EndPaint(hWnd, &amp;ps);
+    }
+    <span class="code-keyword">break</span>;
+    <span class="code-keyword">case</span> WM_DESTROY:
+        PostQuitMessage(<span class="code-digit">0</span>);
+        <span class="code-keyword">break</span>;
+    default:
+        <span class="code-keyword">return</span> DefWindowProc(hWnd, message, wParam, lParam);
+    }
+    <span class="code-keyword">return</span> <span class="code-digit">0</span>;
+}
+
+<span class="code-keyword">int</span> AppWinClass::GetMsg(HINSTANCE hInstance)
+{
+    HACCEL hAccelTable = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDC_APPWIN));
+
+    MSG msg;
+
+    <span class="code-comment">// Main message loop:
+</span>    <span class="code-keyword">while</span> (GetMessage(&amp;msg, <span class="code-keyword">nullptr</span>, <span class="code-digit">0</span>, <span class="code-digit">0</span>))
+    {
+        <span class="code-keyword">if</span> (!TranslateAccelerator(msg.hwnd, hAccelTable, &amp;msg))
+        {
+            TranslateMessage(&amp;msg);
+            DispatchMessage(&amp;msg);
+        }
+    }
+
+    <span class="code-keyword">return</span> (<span class="code-keyword">int</span>)msg.wParam;
+}</pre>
+
+<h3>History</h3>
+
+<ul>
+	<li>Version 1.1
+	<ul>
+		<li>Corrected the lack of setting <code>objInstances</code> back to zero on the last instance of an object. Added two notes.</li>	</ul>
+	</li>	<li>Version 1.5
+	<ul>
+		<li>Changed the 32 bit convention for the thunk to properly preserve the stack as pVerer suggestion in the comments - this precipitated a need to wrap the <code>WndProc</code> function in some <code>#if</code> defined conventions as the 32bit and 64bit code now call this function differently.</li>	</ul>
+	</li>	<li>Version 1.6
+	<ul>
+		<li>Made some minor modifications on the thunk's delete operator</li>	</ul>
+	</li>	<li>Version 1.8
+	<ul>
+		<li>Updated the x64 ABI section to more properly and clearly discuss the convention. There was a mistake in its description. Also updated the x64 thunk code and made it simpler using the movabs operand which works with 64bit immediates.</li>	</ul>
+	</li>	<li>Version 1.8.1
+	<ul>
+		<li>Updated the thunk portions with a minor edit to support VS 2017 - changed using the Microsoft typedefs of USHORT, ULONG etc. to the C++ proper (i.e. USHORT became unsigned short) otherwise the code would not properly execute after being compiled by VS 2017 RC</li>	</ul>
+	</li></ul>
+
+
+						</div>
+						
+
+						
+						<h2>License</h2>
+						<div id="LicenseTerms"><p>This article, along with any associated source code and files, is licensed under <a href="https://web.archive.org/web/20230221111750/http://www.codeproject.com/info/cpol10.aspx" rel="license">The Code Project Open License (CPOL)</a></p></div>
+						
+
+						
+						<br>
+						
+						    
+
+<div class="author-wrapper">
+
+    <div class="desktop-only tablet-only" style="position:absolute; top:-30px;right:20px">
+        <img id="ctl00_AboutAuthorRptr_ctl00_AboutAuthor_memberPhoto" class="profile-pic" src="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/c81fadfe921c68a430f8bc2bc3ba5de9.png" border="0" style="transform:rotate(-3deg);">
+    </div>
+
+    <div style="padding-right:100px">
+        <div class="subdue" style="margin-bottom:7px">Written By</div>
+
+        <div class="container-member">
+             <b><a id="ctl00_AboutAuthorRptr_ctl00_AboutAuthor_memberProfileLink" class="author" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Members/stromateis">Jon Campbell</a></b>
+        </div>
+
+        <div class="company text-nowrap">
+            <span id="ctl00_AboutAuthorRptr_ctl00_AboutAuthor_memberJobTitle">Architect</span>
+	        <span id="ctl00_AboutAuthorRptr_ctl00_AboutAuthor_memberCompany"></span>
+        </div>
+
+        <div class="text-nowrap">
+            <span id="ctl00_AboutAuthorRptr_ctl00_AboutAuthor_memberLocation"><img src="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/US.gif" alt="United States" width="16" height="11">&nbsp;United States</span>
+        </div>
+    </div>
+
+</div>
+
+<div class="description" style="padding-top:1rem">
+    I am a Solution Architect for IU Health architecting software solutions for the enterprise. Prior I had been employed with eBay as a Project Manager and Lead (Enterprise Architect) which focused on managing the scope, timeline, resource, and business expectations of third party merchants and their first-time onboarding to the eBay marketplace. I also acted as an Enterprise Architect leading the merchant in the design, reliability, and scaling of their infrastructure (both hardware and software). Prior I worked for Adaptive Computing as a Sales Engineer. I was responsible for working with customers and helping with the sales life cycle and providing input to Program Management. Prior I was employed as a High Performance Computing Analyst. I was responsible for administering and maintaining a high performance / distributed computing environment that is used by the bank for financial software and analysis. Previous, I had been employed at ARINC, where as a Principal Engineer I worked in the Systems Integration and Test group. The division I worked in represented the service end of the airline communication network. Prior to this position I worked for the government in several contractual roles which allowed me to lead a small team in consulting and evaluating research initiatives and their funding related to discovering and negating threats from weapons of mass destruction. Other contracts included helping the Navy in a Signals Intelligence role as the lead hardware and systems architect/engineer; a Senior Operations Research Analyst assessing force realignment and restructuring for the joint Explosive Ordnance Disposal community with a project assessing the joint force structure of the EOD elements, both manning, infrastructure, and overall support and command chain structures. I also spent three years involved with the issue of Improvised Explosive Devices and for the Naval EOD Technology Division where I acted as the lead engineer for exploitation.
+</div>
+
+<div class="follow flex-container flex-extend" style="margin-top:20px">
+    <div class="flex-item">
+        <div id="ctl00_AboutAuthorRptr_ctl00_AboutAuthor_FollowOn">
+	    
+	    
+	    <a href="https://web.archive.org/web/20230221111750/https://www.linkedin.com/in/jonathanrcampbell/"><img style="vertical-align:middle;border:0;height:24px;width:24px" alt="LinkedIn" src="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/linkedin-32.png"></a> 
+        </div>
+    </div>
+    <div class="flex-item-tight" style="margin-right:25px">
+        
+    </div>
+</div>
+
+<br>
+						
+						
+
+						<div class="clearfix"></div>
+
+						<div style="padding-top:8px">
+							
+						</div>
+
+					
+
+				    
+					</form>
+
+				</div>
+
+				
+				<div class="bottom-promo"> 
+				    
+				</div>
+				
+                
+                
+
+				
+				
+
+					<h2 class="padded-top">Comments and Discussions</h2>
+
+                    
+			        
+					<p><img alt="Comment" src="./C++ WinAPI Wrapper Object using thunks (x32 and x64) - CodeProject_files/NewComment.gif" width="12" height="16">
+					<b>28 messages</b> have been posted for this article 
+					Visit <b><a id="ctl00_ArticleLink" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and">https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and</a></b> to post and view comments on 
+					this article, or click <b><a id="ctl00_PrintWithMessage" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and?display=PrintAll">here</a></b> 
+					to get a print view with messages.</p>
+					
+				
+
+			</div>
+			
+
+            
+            
+            
+
+        </div>
+        
+
+		
+		<div class="site-footer">
+			<div class="align-left">
+				<a id="ctl00_PermaLink" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/Articles/1121696/Cplusplus-WinAPI-Wrapper-Object-using-thunks-x-and">Permalink</a><br>
+				<a id="ctl00_AdvertiseLink" href="https://web.archive.org/web/20230221111750/http://developermedia.com/">Advertise </a><br>
+				<a id="ctl00_PrivacyLink" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/info/privacy.aspx">Privacy</a><br>
+    			<a id="ctl00_CookiePolicyLink" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/info/cookie.aspx">Cookies</a><br>
+                <a id="ctl00_TermsOfUseLink" href="https://web.archive.org/web/20230221111750/https://www.codeproject.com/info/TermsOfUse.aspx">Terms of Use</a><br>
+			</div>
+
+            <div class="align-center">
+				
+				
+
+				
+
+	            
+
+                <br>
+			</div>
+                
+			<div class="align-right">
+				Article Copyright 2016 by Jon Campbell<br>Everything else
+				Copyright © <a href="https://web.archive.org/web/20230221111750/mailto:webmaster@codeproject.com">CodeProject</a>, 1999-2023 <br>
+                <br>
+				Web02 
+				2.8:2023-01-23:1<br>
+			</div>
+		</div>
+		
+
+		<br clear="all">
+		
+			
+
+	</div> 
+	</div> 
+</div>
+
+
+
+
+
+
+
+<script type="text/javascript"> // DEFERRED script
+
+document.addEventListener('DOMContentLoaded', function() {
+
+	$('#__EVENTVALIDATION').attr('autocomplete', 'off');
+	
+	cookieconsent.initialise({
+	                                    enabled : true,
+	                                    cookie  : { domain: 'codeproject.com' },
+	                                    palette : {
+	                                        popup: { background: '#ff9900' },
+	                                        button: { background: '#f5d948' }
+	                                    },
+	                                    law :  {
+	                                        showForAllRegions : true, 
+	                                        countryCode : 'US' 
+	                                    },
+	                                    theme: 'edgeless',
+	                                    type : 'opt-in-out',
+	                                    content: {
+	                                        message: 'Like every other website we use cookies. By using our site you acknowledge that you have read and understand our <a href=\'/info/cookie.aspx\'>Cookie Policy</a>, <a href=\'/info/privacy.aspx\'>Privacy Policy</a>, and our <a href=\'/info/TermsOfUse.aspx\'>Terms of Service</a>.',
+	                                        href:    'https://web.archive.org/web/20230221111750/https://www.codeproject.com/info/privacy.aspx',
+	                                        dismiss: 'Ask me later'
+	                                    },
+	                                    revokable:true,
+	                                    onStatusChange: function(status) {
+	                                        $.ajax({
+	                                		    dataType  : 'json',
+	                                            data: JSON.stringify({ allowCookies : this.hasConsented() }),
+	                                            url: '/script/membership/webservices/LoggedOnMemberservices.aspx/SetCookieConsent',
+	                                            cache: false,
+	                                            type: 'POST',
+	                                            contentType: 'application/json'
+	                                        })
+	                                        console.log(this.hasConsented() ? 'enable cookies' : 'disable cookies');
+	                                        console.log(this.hasAnswered() ? 'has answered' : 'did not answer');
+	                                    },
+	                                });
+
+})
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<canvas id="cv1" width="1px" height="1px" style="position:absolute;left:0;top:0;pointer-events:none"></canvas><canvas id="cv2" width="1px" height="1px" style="position:absolute;left:0;top:0;pointer-events:none"></canvas><div id="MemberProfilePopupDiv" class="raised box" style="display: none; position: absolute;"></div><div id="MemberProfilePopupDiv" class="raised box" style="display: none; position: absolute;"></div><div id="MemberProfilePopupDiv" class="raised box" style="display: none; position: absolute;"></div></body></html>
